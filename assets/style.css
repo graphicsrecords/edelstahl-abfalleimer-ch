@@ -1126,3 +1126,10 @@ html{scroll-padding-top:8rem}
 @media (min-width:1200px){
   .hero-rail .top-text{padding-top:clamp(8.4rem,14vh,10.4rem)}
 }
+
+/* Karussell-Beschriftung feiner (Computer) */
+@media (min-width:1101px){
+  .hero-rail .card:not(.poster-card) figcaption{padding:3.2rem 1.3rem 1.15rem;gap:.2rem}
+  .hero-rail .card:not(.poster-card) figcaption b{font-size:.68rem;font-weight:700;letter-spacing:.26em}
+  .hero-rail .card:not(.poster-card) figcaption span{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:1.2rem;line-height:1.2;letter-spacing:.01em;text-transform:none;color:#f1ead8}
+}
