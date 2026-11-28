@@ -14,7 +14,7 @@
     if(!stage||window.innerWidth<1100){if(stage)stage.style.removeProperty('--sh');return;}
     var top=stage.getBoundingClientRect().top+window.scrollY;
     var h=Math.round(window.innerHeight-top-130);
-    stage.style.setProperty('--sh',Math.max(300,Math.min(540,h))+'px');
+    stage.style.setProperty('--sh',Math.max(250,Math.min(540,h))+'px');
   }
   function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
   function update(){
