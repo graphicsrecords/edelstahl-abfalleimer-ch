@@ -933,3 +933,26 @@ a.mc:hover .mi::after,a.mc:focus-visible .mi::after{animation:mc-shine 1.1s ease
   .hero.sub:has(.hero-sheet) .wrap{padding-top:9rem;padding-bottom:3.5rem}
   .hero.sub:has(.hero-sheet) .lead{font-size:clamp(1.15rem,1.7vw,1.4rem)}
 }
+
+/* Startseite, grosse Bildschirme */
+.hero-duo{display:none}
+.mslide.mk{background:#07112a}
+.mslide.mk::before{background:radial-gradient(90% 90% at 50% 0%,#1d4390 0%,#07112a 75%)!important;filter:none!important;opacity:1!important;inset:0}
+@media (min-width:1200px){
+  .hero-rail .top-text{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(2rem,4vw,4.5rem);align-items:end;padding-top:6.8rem;padding-bottom:1.4rem}
+  .hero-rail .hero-copy{grid-column:1;align-self:end}
+  .hero-rail .hero-copy h1{font-size:clamp(3rem,4.7vw,5.2rem)}
+  .hero-rail .hero-duo{display:flex;grid-column:2;gap:1.2rem;align-self:end}
+  .hero-duo .hd{display:flex;flex-direction:column;gap:.7rem;width:clamp(9.5rem,11vw,12rem);text-decoration:none;color:#fff}
+  .hero-duo .hd .mt b{font-size:.9rem;letter-spacing:.14em}
+  .hero-duo .hd:hover .mt b{color:var(--yellow)}
+}
+@media (min-width:1600px){
+  html{font-size:112.5%}
+  .wrap{max-width:1480px}
+  .hero-rail .rail{padding-left:max(var(--pad),calc((100vw - 1480px)/2 + var(--pad)));scroll-padding-left:max(var(--pad),calc((100vw - 1480px)/2 + var(--pad)))}
+}
+/* Cookie-Hinweis: auf dem Computer klein in der Ecke, deckt die Bilder nicht ab */
+@media (min-width:900px){
+  html #ea-cb{left:auto;right:1.5rem;margin:0;max-width:24rem;padding:.9rem 1.05rem;font-size:.82rem}
+}
