@@ -965,3 +965,31 @@ a.mc:hover .mi::after,a.mc:focus-visible .mi::after{animation:mc-shine 1.1s ease
   .hero-rail .bar button[data-dir]{display:none}
   .hero-rail .bar .rail-pp{width:2.6rem;height:2.6rem}
 }
+
+/* Titel der Startseite: hohe, schmale Schrift mit goldenem Metallglanz */
+@font-face{font-family:"Bebas Neue";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/BebasNeue-Regular.woff) format("woff")}
+.hero-rail h1.giant{font-family:"Bebas Neue","Arial Narrow","Roboto Condensed",Impact,sans-serif;font-weight:400;letter-spacing:.012em;line-height:.92;font-size:clamp(3.5rem,15.5vw,5.2rem)}
+.hero-rail h1.giant em{font-style:normal;display:block;background:linear-gradient(180deg,#f7e7ab 0%,#e2c364 48%,#b88f33 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero-orn{display:flex;align-items:center;gap:.7rem;margin:1.1rem 0 .9rem}
+.hero-orn b{width:.42rem;height:.42rem;transform:rotate(45deg);background:var(--yellow);flex:none}
+.hero-orn i{height:1px;width:min(9rem,38vw);background:linear-gradient(90deg,var(--yellow),transparent)}
+.hero-sub{margin:0;max-width:34em;font-size:.78rem;line-height:1.7;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#ecdccd}
+@media (min-width:1200px){
+  .hero-rail .hero-copy h1.giant{font-size:clamp(3.6rem,6.1vw,7rem)}
+  .hero-sub{font-size:.82rem}
+}
+
+/* HALFMOON: Detailbilder in der Ausstattung */
+.detail-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin:0 0 2.8rem}
+.detail-trio figure{margin:0}
+.detail-trio img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#eceff3;border-radius:3px;display:block}
+.detail-trio figcaption{margin-top:.75rem;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+@media (max-width:760px){
+  .detail-trio{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--pad)*-1);padding-right:var(--pad);scrollbar-width:none}
+  .detail-trio::-webkit-scrollbar{display:none}
+  .detail-trio figure{flex:0 0 74%;scroll-snap-align:start}
+}
+
+.detail-trio img{aspect-ratio:1/1;object-fit:cover;object-position:50% 40%}
+
+.card img.pack{object-fit:contain;background:linear-gradient(180deg,#fff 0%,#e9edf2 100%);padding:1.2rem 1.2rem 5.2rem}
