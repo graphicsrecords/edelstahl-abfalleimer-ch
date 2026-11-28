@@ -903,3 +903,22 @@ footer.fz{padding-top:0!important}
   .hero.sub:has(.hero-sheet) .moonhead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
   .hero.sub:has(.hero-sheet) .wrap{padding-top:5.2rem}
 }
+
+/* Menue Modelle: aktuelle Produktbilder, ganz sichtbar, mit Lichteffekt */
+header.top.hz .dd-panel.mega a.mc{width:11.5rem;gap:.8rem}
+.mc .mi{position:relative;display:block;overflow:hidden;isolation:isolate;border-radius:3px;aspect-ratio:815/1062;background:radial-gradient(120% 85% at 50% 0%,#1d4390 0%,#0a1530 72%);box-shadow:0 0 0 1px rgba(143,180,255,.22),0 14px 30px -14px rgba(60,110,220,.7);transition:box-shadow .4s}
+.mc .mi img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:0}
+.mc .mi::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(60% 40% at 50% 115%,rgba(242,194,48,.35),transparent 70%);opacity:0;transition:opacity .4s}
+.mc .mi::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-60%;width:45%;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.38) 50%,transparent 100%);transform:skewX(-18deg) translateX(-120%)}
+a.mc:hover .mi,a.mc:focus-visible .mi{box-shadow:0 0 0 1px rgba(242,194,48,.7),0 18px 36px -12px rgba(143,180,255,.85)}
+a.mc:hover .mi::before,a.mc:focus-visible .mi::before{opacity:1}
+a.mc:hover .mi::after,a.mc:focus-visible .mi::after{animation:mc-shine 1.1s ease-out}
+@keyframes mc-shine{to{transform:skewX(-18deg) translateX(520%)}}
+.dd.open .mc .mi::after,.dd-panel.mega.open .mc .mi::after,.dd-btn[aria-expanded="true"]+.dd-panel .mc .mi::after{animation:mc-shine 1.4s .25s ease-out 1}
+@media (max-width:1100px){
+  header.top.hz .dd-panel.mega a.mc{width:auto;gap:1rem}
+  .mc .mi{width:5.6rem;flex:none}
+}
+@media (prefers-reduced-motion:reduce){.mc .mi::after{animation:none!important}.mc .mi img{transition:none}}
+.dd-panel.mega{max-height:none;overflow:visible}
+@media (min-width:1101px){header.top.hz .dd-panel.mega a.mc.mc-all{width:auto}}
