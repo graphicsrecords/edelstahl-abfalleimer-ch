@@ -892,3 +892,14 @@ footer.fz{padding-top:0!important}
   .hero.sub .chips{order:4}
   .hero.sub .cta{order:5}
 }
+
+/* HALFMOON: Kopfbild aus dem Datenblatt (Titel, Mond, Produkt mit Massen) */
+.hero-sheet{display:none}
+@media (max-width:900px){
+  .hero.sub .hero-sheet{display:block;order:1;align-self:center;width:min(100%,calc((100svh - 6.4rem)*.767),420px);max-width:none;margin:0 0 1.6rem;justify-self:auto}
+  .hero.sub .hero-sheet::before{display:none}
+  .hero.sub .hero-sheet img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:815/1062;object-fit:cover;border-radius:4px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+  .hero.sub .hero-photo{display:none}
+  .hero.sub:has(.hero-sheet) .moonhead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+  .hero.sub:has(.hero-sheet) .wrap{padding-top:5.2rem}
+}
