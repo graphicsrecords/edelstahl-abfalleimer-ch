@@ -8,9 +8,17 @@
   var count=document.createElement('span'); count.className='rail-count'; count.setAttribute('aria-hidden','true');
   var bar=g.querySelector('.bar'); if(bar) bar.insertBefore(count,bar.firstChild);
   var raf=0;
+  var stage=g.querySelector('.rail-stage');
+  /* Höhe der Bilder so wählen, dass Bilder und Tasten ohne Scrollen auf den Bildschirm passen */
+  function fit(){
+    if(!stage||window.innerWidth<1100){if(stage)stage.style.removeProperty('--sh');return;}
+    var top=stage.getBoundingClientRect().top+window.scrollY;
+    var h=Math.round(window.innerHeight-top-130);
+    stage.style.setProperty('--sh',Math.max(300,Math.min(540,h))+'px');
+  }
   function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
   function update(){
-    raf=0;
+    raf=0; fit();
     var rb=r.getBoundingClientRect(), cs=getComputedStyle(r), pad=parseFloat(cs.paddingLeft)||0, gap=parseFloat(cs.columnGap||cs.gap)||0;
     var vis=[].filter.call(r.children,function(c){return c.offsetParent!==null;});
     var n=vis.filter(function(c){return !c.getAttribute('data-clone');}).length||1, best=0, bd=1e9;
