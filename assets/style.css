@@ -1324,3 +1324,10 @@ html{scroll-padding-top:8rem}
 @media (min-width:901px){.lp-studio .lp-title h1{font-size:clamp(2.4rem,4.3vw,4.6rem)}}
 @media (max-width:900px){.lp-studio{aspect-ratio:auto!important;display:block}.lp-studio .lp-bg{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1000/1096;object-position:50% 100%}}
 @media (max-width:900px){.lp-studio{padding-top:4.6rem;background:#0b121f}.lp-studio .lp-title{box-sizing:border-box;padding:1.4rem 1.3rem 2rem!important}}
+
+/* Titel mit Slogan unter dem Karussell (aus der Kopfzeile verschoben) */
+.hero-rail .under-rail .rail-brand{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;gap:.35rem;margin:1.6rem 0 0;padding-top:1.6rem;border-top:1px solid rgba(226,195,100,.35);text-align:center}
+.rail-brand b{font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-weight:400;font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1;letter-spacing:.09em;color:#fff}
+.rail-brand b i{font-style:normal;background:linear-gradient(180deg,#f7e7ab,#e2c364 55%,#b88f33);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;letter-spacing:.06em}
+.rail-brand small{font-family:"Cormorant Garamond","Cormorant",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.05rem,1.6vw,1.35rem);letter-spacing:.03em;color:#eadfc7}
+.hero-rail .under-rail .rail-brand{order:-1;margin:0 0 .4rem;padding:0 0 1.4rem;border-top:0;border-bottom:1px solid rgba(226,195,100,.35)}
