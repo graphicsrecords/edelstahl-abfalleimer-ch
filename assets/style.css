@@ -956,3 +956,12 @@ a.mc:hover .mi::after,a.mc:focus-visible .mi::after{animation:mc-shine 1.1s ease
 @media (min-width:900px){
   html #ea-cb{left:auto;right:1.5rem;margin:0;max-width:24rem;padding:.9rem 1.05rem;font-size:.82rem}
 }
+
+/* Auto-Lauf der Bildleiste: Pause-Taste */
+.hero-rail .bar .rail-pp{display:grid;place-items:center;padding:0}
+.hero-rail .bar .rail-pp svg{display:block}
+@media (max-width:520px){
+  .hero-rail .bar{display:flex;margin-left:auto}
+  .hero-rail .bar button[data-dir]{display:none}
+  .hero-rail .bar .rail-pp{width:2.6rem;height:2.6rem}
+}
