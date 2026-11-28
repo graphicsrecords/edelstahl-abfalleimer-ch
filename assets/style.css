@@ -873,3 +873,22 @@ footer.fz .fz-hero h2{margin-bottom:1.4rem}
 @media (max-width:900px){.fz-cols{grid-template-columns:1fr}}
 footer.fz{padding-top:0!important}
 .mb2{padding-bottom:clamp(1.8rem,3vw,2.6rem)}
+
+/* Modellseiten, Handy: kompakter Titel oben, Produktbild komplett in der ersten Bildschirmhoehe */
+@media (max-width:900px){
+  .hero.sub .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding-top:5.6rem;padding-bottom:2rem}
+  .hero.sub .wrap>div{display:contents}
+  .hero.sub .crumbs{display:none}
+  .hero.sub .moonhead{order:1;margin-bottom:.9rem;gap:.8rem}
+  .hero.sub .moonhead .emb{width:46px}
+  .hero.sub h1{font-size:clamp(1.9rem,9vw,2.6rem);margin:0 0 .25rem!important}
+  .hero.sub .eyebrow{font-size:.62rem;letter-spacing:.12em}
+  .hero.sub figure{order:2;align-self:center;width:auto;max-width:none;margin:0 0 2rem}
+  .hero.sub figure img{width:auto;height:min(calc(100svh - 12.5rem),430px);max-width:78vw;aspect-ratio:1328/1904;object-fit:contain}
+  .hero.sub figure>.vis{width:auto;height:min(calc(100svh - 12.5rem),430px);max-width:78vw;aspect-ratio:1328/1904!important;padding:1rem!important}
+  .hero.sub figure>.vis b{font-size:clamp(5rem,26vw,7.5rem)!important}
+  .hero.sub figure>.vis span{font-size:.7rem;letter-spacing:.22em!important}
+  .hero.sub .lead{order:3}
+  .hero.sub .chips{order:4}
+  .hero.sub .cta{order:5}
+}
