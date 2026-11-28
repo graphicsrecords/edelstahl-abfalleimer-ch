@@ -922,3 +922,14 @@ a.mc:hover .mi::after,a.mc:focus-visible .mi::after{animation:mc-shine 1.1s ease
 @media (prefers-reduced-motion:reduce){.mc .mi::after{animation:none!important}.mc .mi img{transition:none}}
 .dd-panel.mega{max-height:none;overflow:visible}
 @media (min-width:1101px){header.top.hz .dd-panel.mega a.mc.mc-all{width:auto}}
+
+/* Computer: dieselbe Kopfdarstellung wie auf dem Handy (Bild aus dem Datenblatt) */
+@media (min-width:901px){
+  .hero.sub .hero-sheet{display:block;justify-self:end;align-self:center;width:min(100%,440px,calc((100vh - 13rem)*.76));max-width:none;margin:0}
+  .hero.sub .hero-sheet::before{display:none}
+  .hero.sub .hero-sheet img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:cover;border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .hero.sub .hero-photo{display:none}
+  .hero.sub:has(.hero-sheet) .moonhead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+  .hero.sub:has(.hero-sheet) .wrap{padding-top:9rem;padding-bottom:3.5rem}
+  .hero.sub:has(.hero-sheet) .lead{font-size:clamp(1.15rem,1.7vw,1.4rem)}
+}
