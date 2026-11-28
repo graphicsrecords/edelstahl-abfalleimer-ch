@@ -26,8 +26,8 @@
       var b=c.getBoundingClientRect(), d=(b.left-rb.left-pad)/(b.width+gap), ad=Math.min(Math.abs(d),1.4);
       if(Math.abs(d)<bd){bd=Math.abs(d);best=i;}
       if(reduce){return;}
-      c.style.setProperty('--s',(1-.05*ad).toFixed(3));
-      c.style.setProperty('--o',(1-.30*ad).toFixed(3));
+      c.style.setProperty('--s',(1-.03*ad).toFixed(3));
+      c.style.setProperty('--o',(1-.06*ad).toFixed(3));
       c.style.setProperty('--px',clamp(-d*4,-6,6).toFixed(2)+'%');
     });
     var k=(best%n)+1; count.textContent=(k<10?'0'+k:k)+' / '+(n<10?'0'+n:n);
