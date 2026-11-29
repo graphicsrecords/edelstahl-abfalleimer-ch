@@ -1449,3 +1449,9 @@ header.top.hz:not(.solid)::after{opacity:0}header.top.hz::after{transition:opaci
 }
 .models{padding-bottom:0!important;background:#070c14!important}
 .models .mbanner{margin-bottom:0!important}
+/* Outdoor/Indoor neben dem Modellnamen statt über dem Bild */
+.mtitle{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .8rem;margin:0 0 .5rem}
+.mtitle h3,.mtitle h3.serif{margin:0!important}
+.mtitle .mpill{position:static!important;inset:auto!important;transform:none!important;display:inline-flex;align-items:center;margin:0;padding:.28rem .7rem;font:600 .62rem ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:#17306b;background:transparent;border:1px solid rgba(23,48,107,.35);border-radius:999px;backdrop-filter:none}
+/* Original-Titel mit Mond über der Galerie */
+.models .mbanner .mttl{display:block;width:100%;height:auto;border-radius:4px 4px 0 0}
