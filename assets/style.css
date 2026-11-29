@@ -1331,3 +1331,17 @@ html{scroll-padding-top:8rem}
 .rail-brand b i{font-style:normal;background:linear-gradient(180deg,#f7e7ab,#e2c364 55%,#b88f33);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;letter-spacing:.06em}
 .rail-brand small{font-family:"Cormorant Garamond","Cormorant",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.05rem,1.6vw,1.35rem);letter-spacing:.03em;color:#eadfc7}
 .hero-rail .under-rail .rail-brand{order:-1;margin:0 0 .4rem;padding:0 0 1.4rem;border-top:0;border-bottom:1px solid rgba(226,195,100,.35)}
+/* Karussell-Beschriftung v2: Titel kleiner und feiner, Text darunter dünn und ruhig */
+.hero-rail .card:not(.poster-card) figcaption{gap:.3rem}
+.hero-rail .card:not(.poster-card) figcaption b{font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-size:1.02rem;font-weight:400;letter-spacing:.12em;line-height:1.1;color:#f4f6fb}
+.hero-rail .card:not(.poster-card) figcaption span{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-style:normal;font-weight:300;font-size:.8rem;line-height:1.4;letter-spacing:.02em;text-transform:none;color:#b6c3dc}
+/* Kopfmenü v2: schlanker, feiner, ruhiger (Computer) */
+@media (min-width:1101px){
+  .hz-nav{gap:.4rem}
+  .dd-btn,.hz-nav .nav-link{min-height:2.1rem;padding:0 .95rem;gap:.4rem;font-size:.82rem;font-weight:400;letter-spacing:.03em;border-color:rgba(255,255,255,.14);background:transparent;border-radius:2px}
+  .dd-btn svg,.dd-btn .chev,.dd-btn i{width:.72em;height:.72em;opacity:.7}
+  .dd-btn:hover,.dd.open .dd-btn,.hz-nav .nav-link:hover{background:rgba(143,180,255,.07);box-shadow:none}
+  .hz-cta{min-height:2.1rem;padding:0 1.2rem;font-size:.82rem;font-weight:600;letter-spacing:.03em;border-radius:2px;box-shadow:0 6px 18px -12px rgba(216,184,96,.7)}
+}
+@media (min-width:1101px){.hz-nav .nav-link,.hz-cta{line-height:1;display:inline-flex;align-items:center;justify-content:center}}
+@media (min-width:1101px){.dd-btn{line-height:1}}
