@@ -66,3 +66,28 @@
   }else{els.forEach(function(el){el.classList.add('in')})}
   setTimeout(function(){els.forEach(function(el){el.classList.add('in')})},4000);
 })();
+
+/* Sprung zu «Modelle»: die beiden Galerien erscheinen mittig im sichtbaren Bereich */
+(function(){
+  var grid=document.querySelector('.models .mgrid');
+  if(!grid)return;
+  function topOffset(){var h=document.querySelector('header.top');return h?h.getBoundingClientRect().height:0}
+  function targetY(){
+    var r=grid.getBoundingClientRect(),vh=window.innerHeight,hh=topOffset(),free=vh-hh;
+    var y=r.top+window.pageYOffset;
+    if(r.height>=free-24)return Math.max(0,y-hh-12);
+    return Math.max(0,y-hh-(free-r.height)/2);
+  }
+  function goCenter(smooth){window.scrollTo({top:targetY(),left:0,behavior:smooth?'smooth':'instant'})}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href$="#modelle"]');
+    if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+    var u=new URL(a.href,location.href);
+    if(u.pathname.replace(/\/$/,'')!==location.pathname.replace(/\/$/,'')&&!(u.pathname.indexOf('abfalleimer')>-1&&location.pathname.indexOf('abfalleimer')>-1))return;
+    e.preventDefault();goCenter(true);
+    try{history.replaceState(null,'','#modelle')}catch(_){}
+  });
+  function initial(){if(location.hash==='#modelle'){goCenter(false);setTimeout(function(){goCenter(false)},350)}}
+  if(document.readyState==='complete')initial();else window.addEventListener('load',initial);
+  window.addEventListener('hashchange',function(){if(location.hash==='#modelle')goCenter(true)});
+})();

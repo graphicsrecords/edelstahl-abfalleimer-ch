@@ -1455,3 +1455,10 @@ header.top.hz:not(.solid)::after{opacity:0}header.top.hz::after{transition:opaci
 .mtitle .mpill{position:static!important;inset:auto!important;transform:none!important;display:inline-flex;align-items:center;margin:0;padding:.28rem .7rem;font:600 .62rem ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:#17306b;background:transparent;border:1px solid rgba(23,48,107,.35);border-radius:999px;backdrop-filter:none}
 /* Original-Titel mit Mond über der Galerie */
 .models .mbanner .mttl{display:block;width:100%;height:auto;border-radius:4px 4px 0 0}
+/* Galerien: reines Weiss, keine Schatten- oder Blauflächen */
+.models .mph,.models .mslide,.models .mslide.mk{background:#fff!important}
+.models .mslide::before,.models .mslide.mk::before,.models .mslide[data-fit="contain"]::before{display:none!important}
+.models .mph{box-shadow:none}
+.models .mcount,.models .mvis{color:#17306b;text-shadow:none}
+.models .mcount,.models .mvis{background:rgba(255,255,255,.9);padding:.28rem .6rem;border-radius:999px;color:#17306b;text-shadow:none;box-shadow:0 1px 6px rgba(10,20,40,.18)}
+.models .mcount{left:.8rem;bottom:.8rem}.models .mvis{right:.8rem;bottom:.8rem}
