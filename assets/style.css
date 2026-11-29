@@ -1350,3 +1350,20 @@ html{scroll-padding-top:8rem}
 @media (min-width:1101px){.hz-nav .nav-link,.hz-cta{line-height:1;display:inline-flex;align-items:center;justify-content:center}}
 @media (min-width:1101px){.dd-btn{line-height:1}}
 @media (max-width:560px){.hero-rail .card:not(.poster-card) figcaption span{width:12.4rem;font-size:.78rem!important}}
+/* Modelle-Kopf v3: im Stil von Banner, Kopfzeile und Fusszeile (Fond ohne Produkte) */
+.models{padding-top:0!important}
+.models::before{display:none!important}
+.models .mbanner{position:relative;isolation:isolate;overflow:hidden;background:#070c14 url(lp/models-head.webp) 70% 50%/cover no-repeat;color:#fff;padding:clamp(3.2rem,6vw,5rem) 0 clamp(2.8rem,5vw,4rem);margin-bottom:clamp(2.6rem,5vw,4.2rem);border-bottom:0}
+.models .mbanner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(240,196,40,0),rgba(240,196,40,.75) 25%,rgba(240,196,40,.75) 75%,rgba(240,196,40,0))}
+.models .mbanner .wrap{position:relative;z-index:1}
+.models .mbanner .mhead{max-width:44rem;margin:0;text-align:left}
+.models .mbanner .mhead .eyebrow{display:block;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-weight:400;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:#a9b8d4;margin:0 0 1.2rem}
+.models .mbanner .mhead .eyebrow i{font-style:normal;color:#c8102e;margin:0 .5em}
+.models .mbanner .mhead .eyebrow::after{display:none}
+.models .mbanner .mhead h2,.models .mbanner .mhead h2.serif{font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-weight:400;font-size:clamp(2.6rem,6.4vw,5rem);line-height:1.02;letter-spacing:.012em;text-transform:uppercase;color:#fff;margin:0 0 1.2rem}
+.models .mbanner .mhead h2 em{display:block;font-style:normal;font-weight:400;color:#c3d0e6}
+.models .mbanner .mhead>p:not(.eyebrow){font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:300;font-size:clamp(1rem,1.5vw,1.2rem);letter-spacing:.005em;line-height:1.55;color:#d3dbea;margin:0}
+.models .mbanner .maud{justify-content:flex-start;margin:1.9rem 0 0;padding:.95rem 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);max-width:44rem}
+.models .mbanner .maud li{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-weight:400;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:#a9b8d4;border-left:1px solid rgba(255,255,255,.16);padding:.2rem 1.1rem}
+.models .mbanner .maud li:first-child{border-left:0;padding-left:0}
+@media (max-width:820px){.models .mbanner{background-image:linear-gradient(rgba(5,10,18,.38),rgba(5,10,18,.38)),url(lp/models-head-m.webp);background-position:60% 50%}.models .mbanner .maud li{padding:.2rem .7rem}.models .mbanner .maud li:first-child{padding-left:0}}
