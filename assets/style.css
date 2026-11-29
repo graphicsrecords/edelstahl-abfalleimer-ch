@@ -1331,10 +1331,17 @@ html{scroll-padding-top:8rem}
 .rail-brand b i{font-style:normal;background:linear-gradient(180deg,#f7e7ab,#e2c364 55%,#b88f33);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;letter-spacing:.06em}
 .rail-brand small{font-family:"Cormorant Garamond","Cormorant",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.05rem,1.6vw,1.35rem);letter-spacing:.03em;color:#eadfc7}
 .hero-rail .under-rail .rail-brand{order:-1;margin:0 0 .4rem;padding:0 0 1.4rem;border-top:0;border-bottom:1px solid rgba(226,195,100,.35)}
-/* Karussell-Beschriftung v2: Titel kleiner und feiner, Text darunter dünn und ruhig */
-.hero-rail .card:not(.poster-card) figcaption{gap:.3rem}
-.hero-rail .card:not(.poster-card) figcaption b{font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-size:1.02rem;font-weight:400;letter-spacing:.12em;line-height:1.1;color:#f4f6fb}
-.hero-rail .card:not(.poster-card) figcaption span{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-style:normal;font-weight:300;font-size:.8rem;line-height:1.4;letter-spacing:.02em;text-transform:none;color:#b6c3dc}
+/* Karussell-Beschriftung v3: ruhige Glas-Etikette, Modell als Farbpunkt */
+.hero-rail .card:not(.poster-card){position:relative}
+.hero-rail .card:not(.poster-card) figcaption{background:none!important;padding:0!important;left:1.1rem!important;right:auto!important;bottom:1.1rem!important;gap:0!important;display:block!important}
+.hero-rail .card:not(.poster-card) figcaption::before{display:none!important}
+.hero-rail .card:not(.poster-card) figcaption b{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero-rail .card:not(.poster-card) figcaption em{display:none}
+.hero-rail .card:not(.poster-card) figcaption span{display:inline-flex!important;align-items:center;gap:.6rem;padding:.55rem .95rem .55rem .8rem;background:rgba(6,14,32,.46);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);border:1px solid rgba(255,255,255,.16);border-radius:2px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-weight:400!important;font-size:.82rem!important;line-height:1.2!important;letter-spacing:.04em!important;text-transform:none!important;color:#f4f6fb!important}
+.hero-rail .card:not(.poster-card) figcaption span::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#e2c364;box-shadow:0 0 0 3px rgba(226,195,100,.22)}
+.hero-rail .card:not(.poster-card) figcaption[data-m="fm"] span::before{background:#cfd8e8;box-shadow:0 0 0 3px rgba(207,216,232,.22)}
+.hero-rail .card:not(.poster-card)::after{content:"Visualisierung";position:absolute;top:.9rem;right:1rem;z-index:2;pointer-events:none;font:300 .68rem Inter,system-ui,sans-serif;letter-spacing:.08em;color:rgba(255,255,255,.72);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.rail-big .rb-cap em{font-style:normal}
 /* Kopfmenü v2: schlanker, feiner, ruhiger (Computer) */
 @media (min-width:1101px){
   .hz-nav{gap:.4rem}
