@@ -176,3 +176,4 @@ body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Ari
 .row-e:hover .bigbtn em{color:#fff}
 .bigbtn::after{background:none}
 .bigbtn{gap:.85rem}.bigbtn .moons{gap:.5rem;margin-top:.2rem}
+.ban-b1,.ban-b1:hover,.ban-b1:active{transform:none}

@@ -45,3 +45,4 @@
 .wfoot .wf-b1:hover,.wfoot .wf-b1:focus-visible,.wfoot .wf-b2:hover,.wfoot .wf-b2:focus-visible{color:#fff}
 footer.wfoot{padding:clamp(3.2rem,6vw,5.2rem) clamp(1.25rem,4vw,3rem) 1.6rem}
 .wfoot h3{text-transform:uppercase}
+.wfoot .wf-b1,.wfoot .wf-b1:hover,.wfoot .wf-b1:focus,.wfoot .wf-b1:active{transform:none;transition:background .2s}
