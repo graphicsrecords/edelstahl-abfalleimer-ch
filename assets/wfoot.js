@@ -7,8 +7,7 @@ if(fine&&!red){
   var r=f.getBoundingClientRect();f.style.setProperty("--mx",(e.clientX-r.left)+"px");f.style.setProperty("--my",(e.clientY-r.top)+"px");
   spots.forEach(function(el){var b=el.getBoundingClientRect();el.style.setProperty("--x",(e.clientX-b.left)+"px");el.style.setProperty("--y",(e.clientY-b.top)+"px")});
  },{passive:true});
- var c=f.querySelector(".wf-cta");
- if(c){c.addEventListener("pointermove",function(e){var b=c.getBoundingClientRect();c.style.transform="translate("+((e.clientX-b.left-b.width/2)*.14).toFixed(1)+"px,"+((e.clientY-b.top-b.height/2)*.22).toFixed(1)+"px)"});c.addEventListener("pointerleave",function(){c.style.transform=""})}
+
 }
 var els=[].slice.call(f.querySelectorAll(".rv"));
 if("IntersectionObserver" in window&&!red){document.documentElement.classList.add("wfjs");var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}
