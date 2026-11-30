@@ -62,3 +62,25 @@ footer.wfoot{padding:clamp(3.2rem,6vw,5.2rem) clamp(1.25rem,4vw,3rem) 1.6rem}
 @media (min-width:561px) and (max-width:900px){.wfoot .wf-b1{padding:.75rem 2rem;min-width:0;font-size:.92rem}}
 /* v8: Nach-oben-Knopf sitzt über dem Webdesign-Text */
 .wf-top{bottom:clamp(4.2rem,5vw,4.8rem)}
+/* v9: Handy-Footer kompakt: Modelle und Marke nebeneinander, Rechtliches als Zeile, grosse Tippflächen */
+@media (max-width:560px){
+ footer.wfoot{padding:2.6rem 1.25rem 1.4rem}
+ .wf-h{font-size:clamp(2.2rem,10.5vw,2.8rem)}
+ .wfoot .wf-lead{font-size:.92rem;line-height:1.55}
+ .wf-dim{margin:1.8rem 0 1.4rem}
+ .wf-dim span{font-size:.6rem;letter-spacing:.14em;padding:0 .6rem}
+ .wf-cols{grid-template-columns:1fr 1fr;gap:0 1.1rem}
+ .wf-brand{grid-column:1/-1;padding-bottom:1.2rem}
+ .wf-logo{height:44px}
+ .wf-brand p{font-size:.86rem;line-height:1.55;margin-top:.8rem;max-width:none}
+ .wf-col,.wf-col:nth-child(3){padding:1rem 0 .4rem;border-left:0;border-top:1px solid rgba(255,255,255,.16)}
+ .wf-col h3{font-size:1.1rem;margin-bottom:.4rem}
+ .wf-col ul{gap:0}
+ .wf-col a{display:block;padding:.62rem 0;font-size:.95rem;line-height:1.25;background-image:none}
+ .wf-col a small{font-size:.72rem}
+ .wf-cols .wf-col:last-child{grid-column:1/-1}
+ .wf-cols .wf-col:last-child ul{display:flex;flex-wrap:wrap;gap:0 1.6rem}
+ .wf-cols .wf-col:last-child a{padding:.55rem 0}
+ .wfoot .wf-mark{margin-top:1.8rem}
+ .wf-bot{align-items:center;text-align:center;gap:.35rem;font-size:.72rem;line-height:1.5;margin-top:1rem;padding-top:1rem}
+}
