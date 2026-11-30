@@ -84,3 +84,19 @@ footer.wfoot{padding:clamp(3.2rem,6vw,5.2rem) clamp(1.25rem,4vw,3rem) 1.6rem}
  .wfoot .wf-mark{margin-top:1.8rem}
  .wf-bot{align-items:center;text-align:center;gap:.35rem;font-size:.72rem;line-height:1.5;margin-top:1rem;padding-top:1rem}
 }
+/* v10 (Vorschau, nur Startseite): Handy-Footer als gebürstete Stahlplatte mit mitwanderndem Glanzlicht */
+@property --lx{syntax:'<percentage>';inherits:true;initial-value:30%}
+@property --ly{syntax:'<percentage>';inherits:true;initial-value:20%}
+@media (max-width:560px){
+ .wfoot.steel{--lx:30%;--ly:20%;background:#1a2130;border-top:1px solid rgba(255,255,255,.4);transition:--lx .35s ease-out,--ly .35s ease-out}
+ .wfoot.steel::before{background:radial-gradient(70% 34% at var(--lx) var(--ly),rgba(255,255,255,.2),rgba(210,225,255,.06) 48%,transparent 72%),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,.045) 1px 2px,rgba(255,255,255,.015) 2px 4px),linear-gradient(180deg,#2c3547 0%,#1b2232 38%,#242e40 70%,#161c29 100%)}
+ .wfoot.steel .wf-bg{display:none}
+ .wfoot.steel::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle,#eef3fb 0,#9aa7bd 42%,#3a455b 68%,transparent 71%) left 9px top 9px/13px 13px no-repeat,radial-gradient(circle,#eef3fb 0,#9aa7bd 42%,#3a455b 68%,transparent 71%) right 9px top 9px/13px 13px no-repeat,radial-gradient(circle,#eef3fb 0,#9aa7bd 42%,#3a455b 68%,transparent 71%) left 9px bottom 9px/13px 13px no-repeat,radial-gradient(circle,#eef3fb 0,#9aa7bd 42%,#3a455b 68%,transparent 71%) right 9px bottom 9px/13px 13px no-repeat}
+ .wfoot.steel .wf-h,.wfoot.steel .wf-col h3{text-shadow:0 1px 0 rgba(255,255,255,.22),0 -1px 1px rgba(0,0,0,.75)}
+ .wfoot.steel .wf-col a,.wfoot.steel .wf-lead,.wfoot.steel .wf-brand p{color:#dde4f1;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+ .wfoot.steel .wf-col a small{color:#a9b5ca}
+ .wfoot.steel .wf-col,.wfoot.steel .wf-col:nth-child(3){border-top-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(0,0,0,.35)}
+ .wfoot.steel .wf-dim span{background:#1e2738}
+ .wfoot.steel .wf-bot{border-top-color:rgba(255,255,255,.2);color:#9eabc3}
+}
+@media (max-width:560px){.wfoot.steel .wf-mark{background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.7),rgba(170,190,235,.3) 58%,rgba(170,190,235,.22));-webkit-background-clip:text;background-clip:text;text-shadow:none}}
