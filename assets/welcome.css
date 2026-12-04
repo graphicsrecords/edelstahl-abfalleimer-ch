@@ -292,3 +292,4 @@ body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Ari
 @media(max-width:699px){.ub-stmt .ub-copy{font-size:.56rem;letter-spacing:.18em}}
 @media(max-width:699px){.ub-stmt::after{background:linear-gradient(0deg,rgba(18,56,120,.82) 0%,rgba(28,78,158,.62) 34%,rgba(40,100,180,.36) 58%,rgba(40,100,180,.1) 74%,transparent 84%)}}
 @media(max-width:420px){.gl-t{width:100%;table-layout:fixed}.gl-t th,.gl-t td{padding-left:.5rem;padding-right:.5rem;overflow-wrap:anywhere;font-size:.9rem}}
+@media(max-width:699px){.ub-stmt .ub-copy{bottom:calc(8.96cqw - .5em);left:6.4cqw}.ub-stmt .ub-credit{font-size:.4rem;font-weight:300;letter-spacing:.32em;opacity:.5;right:.4rem}.ub-stmt .ub-credit .cpy{height:.9em;width:.9em}}
