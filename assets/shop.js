@@ -90,6 +90,7 @@
     var has = c.lines.length > 0;
     empty.hidden = has; tot.hidden = !has; form.hidden = !has;
     if(badge) badge.textContent = c.pcs ? '('+c.pcs+')' : '';
+    var hn = document.getElementById('hz-cart-n'); if(hn){ hn.textContent = c.pcs > 99 ? '99+' : String(c.pcs); hn.hidden = !c.pcs; }
     if(has){
       tot.innerHTML =
         '<tr><td>Zwischensumme</td><td>'+chf(c.sub)+'</td></tr>' +

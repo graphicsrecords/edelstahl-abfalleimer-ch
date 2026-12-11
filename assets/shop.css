@@ -76,3 +76,10 @@
   .shop-page .lead{display:none}
   .sp-sub{display:none}
 }
+/* Warenkorb-Symbol in der Kopfzeile */
+.hz-cart{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:2.6rem;height:2.6rem;margin-left:.8rem;border:1px solid rgba(255,255,255,.22);border-radius:2px;background:rgba(255,255,255,.04);color:#fff;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.hz-cart:hover{border-color:var(--yellow);color:var(--yellow)}
+.hz-cart-n{position:absolute;top:-.45rem;right:-.45rem;min-width:1.2rem;height:1.2rem;padding:0 .3rem;box-sizing:border-box;border-radius:999px;background:var(--yellow);color:var(--navy);font-weight:800;font-size:.7rem;line-height:1.2rem;text-align:center}
+.hz-cart-n[hidden]{display:none}
+#cart-h{scroll-margin-top:8rem}
+@media(min-width:900px){.hz-cart{height:2.3rem;width:2.7rem;margin-left:0}}
