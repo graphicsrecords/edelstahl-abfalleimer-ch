@@ -3,7 +3,7 @@
 .shop-page .lead{font-size:1.08rem;color:var(--muted);margin:0 0 2rem;max-width:46rem}
 .sp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin:0 0 2.6rem}
 .sp{display:flex;flex-direction:column;background:var(--white);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
-.sp-img{background:var(--steel);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sp-img{background:var(--steel);height:clamp(190px,22vw,260px);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .sp-img img{width:100%;height:100%;object-fit:contain}
 .sp-body{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
 .sp-body h2{margin:0;font-size:1.35rem;letter-spacing:.04em;color:var(--navy)}
