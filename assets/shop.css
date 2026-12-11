@@ -82,4 +82,6 @@
 .hz-cart-n{position:absolute;top:-.45rem;right:-.45rem;min-width:1.2rem;height:1.2rem;padding:0 .3rem;box-sizing:border-box;border-radius:999px;background:var(--yellow);color:var(--navy);font-weight:800;font-size:.7rem;line-height:1.2rem;text-align:center}
 .hz-cart-n[hidden]{display:none}
 #cart-h{scroll-margin-top:8rem}
-@media(min-width:900px){.hz-cart{height:2.3rem;width:2.7rem;margin-left:0}}
+@media(min-width:900px){.hz-cart{height:2.3rem;width:auto;padding:0 1rem;gap:.55rem;margin-left:0}}
+.hz-cart-t{display:none;font-size:14.76px;font-weight:400;letter-spacing:.04em}
+@media(min-width:900px){.hz-cart-t{display:inline}}
