@@ -4,9 +4,9 @@
 (function(){
   var MWST = 0.081;
   var P = {
-    halfmoon:{name:'HALFMOON', sub:'Outdoor · 110 Liter · Edelstahl 304', price:1050, img:'assets/halfmoon.jpg',
+    halfmoon:{name:'HALFMOON', sub:'Outdoor · 110 Liter · Edelstahl 304', price:1050, img:'assets/shop-halfmoon.webp',
       palette:4, ship:function(q){ return Math.ceil(q/4)*95; }},
-    fullmoon:{name:'FULLMOON', sub:'Indoor · 60 Liter · Edelstahl 304', price:240, img:'assets/fullmoon.jpg',
+    fullmoon:{name:'FULLMOON', sub:'Indoor · 60 Liter · Edelstahl 304', price:240, img:'assets/shop-fullmoon.webp',
       palette:15, ship:function(q){ return q<=3 ? q*25 : Math.ceil(q/15)*95; }}
   };
   var KEY = 'tsm-warenkorb';
