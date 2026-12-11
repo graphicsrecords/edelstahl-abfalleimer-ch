@@ -3,50 +3,59 @@
    Die Bestellung wird über den bestehenden Formular-Dienst an offerte@ gesendet. */
 (function(){
   var MWST = 0.081;
-  var P = {
-    halfmoon:{name:'HALFMOON', sub:'Outdoor · 110 Liter · Edelstahl 304', price:1050, img:'assets/shop-halfmoon.webp',
-      palette:4, ship:function(q){ return Math.ceil(q/4)*95; }},
-    fullmoon:{name:'FULLMOON', sub:'Indoor · 60 Liter · Edelstahl 304', price:240, img:'assets/shop-fullmoon.webp',
-      palette:15, ship:function(q){ return q<=3 ? q*25 : Math.ceil(q/15)*95; }}
+  /* Modelle und Varianten gemäss Bestellformularen von The Shop Maker */
+  var M = {
+    halfmoon:{name:'HALFMOON', sub:'Outdoor · 110 Liter · Edelstahl 304', img:'assets/shop-halfmoon.webp',
+      price:{ohne:1050, mit:1070},
+      disc:function(n){ return n>=4 ? 0.10 : 0; },              /* 10 % ab 4 Stück (volle Euro-Palette) */
+      ship:function(n){ return n>0 ? 95*Math.ceil(n/4) : 0; }},  /* CHF 95.– pro Palette à 4 Stück */
+    fullmoon:{name:'FULLMOON', sub:'Indoor · 60 Liter · Edelstahl 304', img:'assets/shop-fullmoon.webp',
+      price:{ohne:167.5, mit:172.5},
+      disc:function(){ return 0; },
+      ship:function(n){ return n>0 ? 95*Math.floor(n/15) + Math.min(25*(n%15), 95) : 0; }}
   };
-  var KEY = 'tsm-warenkorb';
-  var cart = {};
+  var ORDER = ['halfmoon:ohne','halfmoon:mit','fullmoon:ohne','fullmoon:mit'];
+  var KEY = 'tsm-warenkorb-2';
+  var cart = {};   /* { 'halfmoon:mit': Anzahl, … } */
 
   function load(){ try{ var s = JSON.parse(localStorage.getItem(KEY)||'{}'); if(s && typeof s==='object') cart = s; }catch(e){} }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(cart)); }catch(e){} }
   function clampQ(v){ v = parseInt(v,10); if(!isFinite(v) || v<0) v = 0; return Math.min(v, 999); }
   function r05(x){ return Math.round(x*20)/20; }
   function chf(x){
-    var n = r05(x), s = n.toFixed(2).split('.'), i = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+    var n = Math.round(x*100)/100, s = n.toFixed(2).split('.'), i = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, "'");
     return 'CHF ' + i + '.' + (s[1]==='00' ? '–' : s[1]);
   }
+  function label(key){ var k = key.split(':'); return M[k[0]].name + (k[1]==='mit' ? ' mit Aschenbecher' : ' ohne Aschenbecher'); }
 
   function calc(){
-    var lines = [], sub = 0, disc = 0, ship = 0, pcs = 0;
-    Object.keys(P).forEach(function(id){
-      var it = cart[id]; if(!it || !it.q) return;
-      var p = P[id], q = it.q, amount = q*p.price;
-      var full = Math.floor(q/p.palette), d = full*p.palette*p.price*0.10;
-      var s = p.ship(q);
-      lines.push({id:id, p:p, q:q, ash:!!it.ash, amount:amount, disc:d, ship:s, full:full});
-      sub += amount; disc += d; ship += s; pcs += q;
+    var lines = [], sub = 0, disc = 0, ship = 0, pcs = 0, n = {halfmoon:0, fullmoon:0};
+    ORDER.forEach(function(key){ var q = cart[key]||0; if(q) n[key.split(':')[0]] += q; });
+    ORDER.forEach(function(key){
+      var q = cart[key]||0; if(!q) return;
+      var k = key.split(':'), m = M[k[0]], pr = m.price[k[1]], amount = q*pr, d = amount*m.disc(n[k[0]]);
+      lines.push({key:key, m:m, var:k[1], q:q, price:pr, amount:amount, disc:d});
+      sub += amount; disc += d; pcs += q;
     });
+    Object.keys(M).forEach(function(id){ ship += M[id].ship(n[id]); });
     var net = sub - disc + ship, vat = r05(net*MWST);
     return {lines:lines, sub:sub, disc:disc, ship:ship, net:net, vat:vat, total:r05(net)+vat, pcs:pcs};
   }
 
-  /* Produktkarten */
+  /* Produktkarten: Preis wechselt mit der Aschenbecher-Option */
   [].forEach.call(document.querySelectorAll('.sp[data-id]'), function(card){
-    var id = card.getAttribute('data-id'), inp = card.querySelector('.qty input'),
-        ash = card.querySelector('.sp-opt input'), msg = card.querySelector('.sp-added');
+    var id = card.getAttribute('data-id'), m = M[id], inp = card.querySelector('.qty input'),
+        ash = card.querySelector('.sp-opt input'), amt = card.querySelector('.sp-amt'), msg = card.querySelector('.sp-added');
+    function variant(){ return ash && ash.checked ? 'mit' : 'ohne'; }
+    function showPrice(){ if(amt) amt.textContent = chf(m.price[variant()]); }
+    if(ash) ash.addEventListener('change', showPrice);
+    showPrice();
     card.querySelector('[data-dec]').addEventListener('click', function(){ inp.value = Math.max(1, clampQ(inp.value)-1); });
     card.querySelector('[data-inc]').addEventListener('click', function(){ inp.value = clampQ(inp.value)+1; });
     card.querySelector('[data-add]').addEventListener('click', function(){
-      var q = Math.max(1, clampQ(inp.value));
-      var it = cart[id] || {q:0, ash:false};
-      it.q = Math.min(999, it.q + q); if(ash) it.ash = ash.checked;
-      cart[id] = it; save(); render();
-      msg.textContent = q + ' × ' + P[id].name + ' im Warenkorb.';
+      var q = Math.max(1, clampQ(inp.value)), key = id+':'+variant();
+      cart[key] = Math.min(999, (cart[key]||0) + q); save(); render();
+      msg.textContent = q + ' × ' + label(key) + ' im Warenkorb.';
       setTimeout(function(){ msg.textContent=''; }, 3500);
     });
   });
@@ -62,16 +71,16 @@
     c.lines.forEach(function(l){
       var li = document.createElement('li'); li.className = 'cl';
       li.innerHTML =
-        '<img src="'+l.p.img+'" alt="">' +
-        '<div><b>'+l.p.name+'</b><small>'+l.p.sub+'<br>'+chf(l.p.price)+' pro Stück'+(l.ash?' · mit Aschenbecher':'')+
-        (l.full ? '<br>Palettenrabatt 10 % auf '+(l.full*l.p.palette)+' Stück' : '')+'</small>' +
+        '<img src="'+l.m.img+'" alt="">' +
+        '<div><b>'+l.m.name+'</b><small>'+(l.var==='mit'?'Mit Aschenbecher':'Ohne Aschenbecher')+' · '+l.m.sub+'<br>'+chf(l.price)+' pro Stück'+
+        (l.disc ? '<br>Mengenrabatt 10 %' : '')+'</small>' +
         '<div class="cl-ctl"><span class="qty"><button type="button" aria-label="Weniger">−</button>' +
-        '<input type="number" min="0" max="999" value="'+l.q+'" aria-label="Anzahl '+l.p.name+'">' +
+        '<input type="number" min="0" max="999" value="'+l.q+'" aria-label="Anzahl '+label(l.key)+'">' +
         '<button type="button" aria-label="Mehr">+</button></span>' +
         '<button type="button" class="cl-rm">Entfernen</button></div></div>' +
         '<div class="cl-sum">'+chf(l.amount)+'</div>';
       var b = li.querySelectorAll('.qty button'), i = li.querySelector('.qty input');
-      function set(q){ q = clampQ(q); if(q===0) delete cart[l.id]; else cart[l.id].q = q; save(); render(); }
+      function set(q){ q = clampQ(q); if(q===0) delete cart[l.key]; else cart[l.key] = q; save(); render(); }
       b[0].addEventListener('click', function(){ set(l.q-1); });
       b[1].addEventListener('click', function(){ set(l.q+1); });
       i.addEventListener('change', function(){ set(i.value); });
@@ -84,7 +93,7 @@
     if(has){
       tot.innerHTML =
         '<tr><td>Zwischensumme</td><td>'+chf(c.sub)+'</td></tr>' +
-        (c.disc ? '<tr class="disc"><td>Palettenrabatt 10 %</td><td>− '+chf(c.disc)+'</td></tr>' : '') +
+        (c.disc ? '<tr class="disc"><td>Mengenrabatt 10 %</td><td>− '+chf(c.disc)+'</td></tr>' : '') +
         '<tr><td>Lieferung in der ganzen Schweiz</td><td>'+chf(c.ship)+'</td></tr>' +
         '<tr><td>Total exkl. MwSt.</td><td>'+chf(c.net)+'</td></tr>' +
         '<tr><td>MwSt. 8,1 %</td><td>'+chf(c.vat)+'</td></tr>' +
@@ -114,11 +123,11 @@
     var v = function(n){ return (form.elements[n].value||'').trim(); };
     var t = ['BESTELLUNG AUF RECHNUNG', ''];
     c.lines.forEach(function(l){
-      t.push(l.q+' × '+l.p.name+(l.ash?' (mit Aschenbecher)':'')+'  à '+chf(l.p.price)+'  = '+chf(l.amount));
+      t.push(l.q+' × '+label(l.key)+'  à '+chf(l.price)+'  = '+chf(l.amount));
     });
     t.push('');
     t.push('Zwischensumme:      '+chf(c.sub));
-    if(c.disc) t.push('Palettenrabatt 10%: − '+chf(c.disc));
+    if(c.disc) t.push('Mengenrabatt 10 %:  − '+chf(c.disc));
     t.push('Lieferung:          '+chf(c.ship));
     t.push('Total exkl. MwSt.:  '+chf(c.net));
     t.push('MwSt. 8,1 %:        '+chf(c.vat));
