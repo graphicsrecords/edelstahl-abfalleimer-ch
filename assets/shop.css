@@ -85,3 +85,13 @@
 @media(min-width:900px){.hz-cart{height:2.3rem;width:auto;padding:0 1rem;gap:.55rem;margin-left:0}}
 .hz-cart-t{display:none;font-size:14.76px;font-weight:400;letter-spacing:.04em}
 @media(min-width:900px){.hz-cart-t{display:inline}}
+/* Warenkorb-Knopf: goldener Rahmen (gewählte Variante) */
+.hz-cart{border:2px solid var(--yellow);color:var(--yellow);background:rgba(226,195,100,.08);height:2.9rem;width:auto;padding:0 .6rem;gap:.3rem}
+.hz-cart:hover{background:rgba(226,195,100,.16);color:var(--yellow)}
+.hz-cart svg{width:26px;height:26px}
+.hz-cart-n{position:static;margin-left:.2rem;min-width:1.5rem;height:1.5rem;line-height:1.5rem;font-size:.8rem}
+@media(min-width:900px){
+  .hz-cart{height:2.9rem;padding:0 1.2rem;gap:.6rem}
+  .hz-cart-t{font-weight:700;font-size:15.5px;color:#fff}
+}
+.hz-cart-n{background:#c62828;color:#fff}
