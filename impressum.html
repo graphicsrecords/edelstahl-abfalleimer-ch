@@ -16,7 +16,21 @@
 <link rel="stylesheet" href="assets/style.css?v=2026112915">
 <link rel="stylesheet" href="assets/footer.css?v=15">
 
-</head>
+<style>
+.legal-page{max-width:76rem}
+.imp-cols{display:grid;grid-template-columns:minmax(0,46rem) 1fr;gap:3.5rem;align-items:start}
+.imp-models{position:sticky;top:7.5rem;justify-self:end}
+.imp-k{margin:0 0 .9rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#9fb0d6}
+.imp-grid{display:grid;grid-template-columns:repeat(2,11.5rem);gap:1rem}
+.imp-models a.mc{display:flex;flex-direction:column;gap:.8rem;padding:.7rem;border:1px solid rgba(255,255,255,.09);border-radius:3px;background:rgba(255,255,255,.03);text-decoration:none;transition:border-color .25s,box-shadow .25s,transform .25s,background .25s}
+.imp-models a.mc:hover,.imp-models a.mc:focus-visible{border-color:var(--g2);box-shadow:0 0 26px -8px rgba(143,180,255,.6);transform:translateY(-2px);background:rgba(143,180,255,.06)}
+@media(max-width:1100px){.imp-cols{grid-template-columns:1fr}.imp-models{position:static;justify-self:start;margin-top:2.5rem}.imp-grid{grid-template-columns:repeat(2,minmax(0,11.5rem))}}
+.imp-models .mt b{color:#0b1630}
+.imp-models .mt span{color:#5b6b8f}
+.imp-models a.mc{border-color:rgba(11,22,48,.12);background:#f6f8fc}
+.imp-models a.mc:hover,.imp-models a.mc:focus-visible{background:#eef3ff;border-color:var(--g2)}
+.imp-k{color:#5b6b8f}
+</style></head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
@@ -39,7 +53,7 @@
   </div>
 </header>
 <main id="inhalt"><div class="wrap legal-page">
-<h1>Impressum</h1>
+<div class="imp-cols"><div class="imp-text"><h1>Impressum</h1>
 <h2>Marke und Firma</h2>
 <p><b>The Shop Maker Josef Laib</b><br>Einzelunternehmen mit Sitz in Altendorf SZ, Schweiz<br>Verkauf und Vertrieb von Industriemöbeln</p>
 <h2>Handelsregister</h2>
@@ -55,6 +69,7 @@
 <p>Texte, Bilder und Videos sind urheberrechtlich geschützt. Eine Verwendung ohne schriftliche Zustimmung von The Shop Maker ist nicht gestattet.</p>
 <h2>Webdesign</h2>
 <p>Graphics Records<br>E-Mail: <a href="mailto:info@theshopmaker.ch">info@theshopmaker.ch</a></p>
+</div><aside class="imp-models" aria-label="Modelle"><p class="imp-k">Unsere Modelle</p><div class="imp-grid"><a class="mc" href="halfmoon.html"><span class="mi"><img src="assets/menu-halfmoon.jpg" alt="" width="360" height="469" loading="lazy"></span><span class="mt"><b>HALFMOON</b><span>Outdoor-Abfalleimer · 110&nbsp;Liter</span></span></a><a class="mc" href="fullmoon.html"><span class="mi"><img src="assets/menu-fullmoon.jpg" alt="" width="360" height="478" loading="lazy"></span><span class="mt"><b>FULLMOON</b><span>Indoor-Abfalleimer · 60&nbsp;Liter</span></span></a></div></aside></div>
 <p><a class="lnk" href="abfalleimer.html">← Zurück zu den Modellen</a></p>
 </div></main>
 
