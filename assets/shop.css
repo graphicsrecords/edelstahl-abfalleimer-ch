@@ -95,3 +95,12 @@
   .hz-cart-t{font-weight:700;font-size:15.5px;color:#fff}
 }
 .hz-cart-n{background:#c62828;color:#fff}
+/* Kopfzeile: Blueprint-Wasserzeichen (wie Fusszeile und Modellbereich) */
+.hz.solid{isolation:isolate}
+.hz.solid::before,.hz.solid::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-repeat:no-repeat}
+.hz.solid::before{background-image:url(wm-azul.webp);background-size:760px auto;background-position:right -300px top -170px;opacity:.34;
+  -webkit-mask-image:linear-gradient(90deg,transparent 68%,#000 82%);mask-image:linear-gradient(90deg,transparent 68%,#000 82%)}
+.hz.solid::after{display:none;background-image:url(wm-plano.webp);background-size:720px auto;background-position:left 22% top -250px;opacity:1;
+  -webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 30%,#000 44%,transparent 54%);mask-image:linear-gradient(90deg,transparent 18%,#000 30%,#000 44%,transparent 54%)}
+.hz.solid .wrap{position:relative;z-index:1}
+@media(max-width:899px){.hz.solid::after{display:none}.hz.solid::before{background-size:560px auto;background-position:right -170px top -120px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 70%);mask-image:linear-gradient(90deg,transparent 30%,#000 70%)}}
