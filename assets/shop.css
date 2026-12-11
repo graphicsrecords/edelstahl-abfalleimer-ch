@@ -129,3 +129,17 @@ header.top.hz.solid{
 }
 .top.hz.solid .wrap{position:relative}
 .top.hz.solid .wrap::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(226,195,100,.55) 30%,rgba(200,215,235,.6) 70%,transparent)}
+/* Eröffnungs-Effekt: Lichtreflex wie bei den Modellen im Menü (mc-shine) */
+.shop-head h1{position:relative;overflow:hidden;padding:.1rem .2rem}
+.shop-head h1 .sh-t{position:relative;display:inline-block}
+.shop-head h1 .sh-t{background:linear-gradient(105deg,var(--navy) 0%,var(--navy) 42%,#c9a640 46%,#fff6dc 50%,#c9a640 54%,var(--navy) 58%,var(--navy) 100%);background-size:320% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--navy);animation:sh-shine 2.2s .6s cubic-bezier(.4,0,.2,1) 1 both}
+@keyframes sh-shine{from{background-position:100% 0}to{background-position:0% 0}}
+.shop-head h1{animation:sh-rise .7s ease-out both}
+.shop-head h1::after{transform-origin:center;animation:sh-line .6s .35s ease-out both}
+.shop-head .lead{animation:sh-fade .8s .55s ease-out both}
+@keyframes sh-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes sh-line{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes sh-fade{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@media(max-width:700px){@keyframes sh-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}}
+@media(prefers-reduced-motion:reduce){.shop-head h1,.shop-head h1::after,.shop-head .lead,.shop-head h1 .sh-t{animation:none}}
