@@ -54,3 +54,25 @@
 @media(max-width:640px){.sp-grid{grid-template-columns:1fr}.co .of-grid{grid-template-columns:1fr}}
 .co button.btn{background:var(--yellow);border:2px solid var(--yellow);color:var(--navy);padding:1rem 1.7rem;border-radius:999px}
 .co button.btn:hover{background:#ffd451}
+/* Ganze Produktkarten ohne Scrollen sichtbar (breite Bildschirme) */
+.shop-page h1{margin:0 0 .35rem}
+.shop-page .lead{font-size:1rem;margin:0 0 1.3rem}
+@media(min-width:900px){
+  .shop-page{padding-top:8.6rem}
+  .sp{flex-direction:row}
+  .sp-img{flex:0 0 36%;height:auto;min-height:0}
+  .sp-img img{padding:14px 8px}
+  .sp-body{padding:1.1rem 1.3rem 1.2rem;gap:.4rem}
+  .sp-row{padding-top:.3rem}
+}
+@media(min-width:900px){
+  .sp-img{flex-basis:30%}
+  .sp-body h2{font-size:1.25rem}
+  .sp-price{font-size:1.45rem}
+}
+@media(min-width:900px) and (max-height:760px){
+  .shop-page{padding-top:7.4rem}
+  .shop-page h1{font-size:1.6rem}
+  .shop-page .lead{display:none}
+  .sp-sub{display:none}
+}
