@@ -143,3 +143,12 @@ header.top.hz.solid{
 @keyframes sh-fade{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
 @media(max-width:700px){@keyframes sh-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}}
 @media(prefers-reduced-motion:reduce){.shop-head h1,.shop-head h1::after,.shop-head .lead,.shop-head h1 .sh-t{animation:none}}
+/* Laufende Botschaften neben dem Titel: langsamer Überblendeffekt */
+.shop-msgs{position:relative;display:grid;min-height:3.2em}
+.shop-msgs .sm{grid-area:1/1;align-self:center;opacity:0;filter:blur(3px);transform:translateY(6px);transition:opacity 3.2s ease-in-out,filter 3.2s ease-in-out,transform 3.2s ease-in-out}
+.shop-msgs .sm.is-on{opacity:1;filter:none;transform:none}
+@media(prefers-reduced-motion:reduce){.shop-msgs .sm{transition:none}}
+.shop-head .shop-msgs{display:grid}
+/* Zitate: Latein in Cormorant kursiv, Übersetzung, Autor in Kapitälchen */
+.shop-msgs .sq em{font-family:"Cormorant Garamond","Cormorant",Georgia,serif;font-style:italic;font-weight:500;font-size:1.32em;color:var(--navy);letter-spacing:.01em;margin-right:.35em}
+.shop-msgs .sq b{display:block;margin-top:.15rem;font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#a8862e}

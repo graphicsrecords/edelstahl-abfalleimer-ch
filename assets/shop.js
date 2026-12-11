@@ -169,3 +169,17 @@
 
   load(); render();
 })();
+
+/* Botschaften neben «Bestellen»: wechseln langsam alle 9 Sekunden, Pause bei Mausberührung */
+(function(){
+  var box = document.querySelector('.shop-msgs'); if(!box) return;
+  var items = box.querySelectorAll('.sm'); if(items.length < 2) return;
+  try{ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
+  var i = 0, paused = false;
+  box.addEventListener('mouseenter', function(){ paused = true; });
+  box.addEventListener('mouseleave', function(){ paused = false; });
+  setInterval(function(){
+    if(paused || document.hidden) return;
+    items[i].classList.remove('is-on'); i = (i+1) % items.length; items[i].classList.add('is-on');
+  }, 9000);
+})();
