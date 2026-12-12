@@ -125,7 +125,7 @@ header.top.hz.solid{
     radial-gradient(120% 220% at 72% -40%,rgba(120,160,220,.28) 0,rgba(120,160,220,0) 55%),
     linear-gradient(100deg,#040b1c 0%,#08173a 38%,#14305f 66%,#0a1a3c 84%,#050d1f 100%);
   -webkit-backdrop-filter:none;backdrop-filter:none;
-  box-shadow:0 1px 0 rgba(170,190,220,.25),0 10px 30px rgba(4,11,28,.35)
+  box-shadow:0 1px 0 rgba(170,190,220,.25),0 4px 12px rgba(4,11,28,.18)
 }
 .top.hz.solid .wrap{position:relative}
 .top.hz.solid .wrap::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(226,195,100,.55) 30%,rgba(200,215,235,.6) 70%,transparent)}
