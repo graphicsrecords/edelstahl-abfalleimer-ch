@@ -170,6 +170,28 @@
   load(); render();
 })();
 
+/* Warenkorb-Link: Warenkorb-Sektion so scrollen, dass die Fusszeile «Alle Preise in CHF …» sichtbar ist */
+(function(){
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a.hz-cart'); if(!a) return;
+    var cart = document.querySelector('.cart'); if(!cart) return;
+    e.preventDefault();
+    var hdr = document.querySelector('header.hz');
+    var hh = hdr ? hdr.getBoundingClientRect().height : 0;
+    var vh = window.innerHeight;
+    var r = cart.getBoundingClientRect();
+    var top = window.scrollY + r.top, h = r.height;
+    var padTop = hh + 16, padBot = 24, y;
+    if(h + padTop + padBot <= vh){
+      y = top - padTop - (vh - padTop - padBot - h)/2;
+    } else {
+      y = top + h - vh + padBot;
+    }
+    window.scrollTo({top: Math.max(0, y), behavior: 'smooth'});
+    history.replaceState(null, '', '#cart-h');
+  }, false);
+})();
+
 /* Botschaften neben «Bestellen»: wechseln langsam alle 9 Sekunden, Pause bei Mausberührung */
 (function(){
   var box = document.querySelector('.shop-msgs'); if(!box) return;
