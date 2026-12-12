@@ -34,7 +34,7 @@ export default {
       wantsJson
         ? new Response(JSON.stringify({ ok }), { status, headers: { ...cors, "Content-Type": "application/json" } })
         : ok
-          ? new Response(null, { status: 303, headers: { Location: SITE + "/offerte-danke.html" } })
+          ? new Response(null, { status: 303, headers: { Location: SITE + "/bestellung-danke.html" } })
           : new Response("Fehler beim Senden.", { status, headers: cors });
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
@@ -56,7 +56,7 @@ export default {
     }
 
     const lines = [
-      "Neue Offertanfrage über edelstahl-abfalleimer.ch",
+      "Neue Bestellung über edelstahl-abfalleimer.ch",
       "",
       "Name:         " + d.name,
       "Organisation: " + d.organisation,
@@ -73,7 +73,7 @@ export default {
       "Datenschutz akzeptiert: ja",
     ];
     const body = lines.join("\r\n");
-    const subject = "Offertanfrage: " + d.organisation + " (" + (d.modell || "Beratung") + ")";
+    const subject = "Bestellung: " + d.organisation + " (" + (d.modell || "Beratung") + ")";
     const from = env.MAIL_FROM || "formular@edelstahl-abfalleimer.ch";
     const to = env.MAIL_TO;
 
