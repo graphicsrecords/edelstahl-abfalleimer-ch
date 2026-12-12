@@ -151,3 +151,7 @@ header.top.hz.solid{
 /* Zitate: Latein in Cormorant kursiv, Übersetzung, Autor in Kapitälchen */
 .shop-msgs .sq em{font-family:"Cormorant Garamond","Cormorant",Georgia,serif;font-style:italic;font-weight:500;font-size:1.32em;color:var(--navy);letter-spacing:.01em;margin-right:.35em}
 .shop-msgs .sq b{display:block;margin-top:.15rem;font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#a8862e}
+/* Titel nah unter der Kopfzeile (ca. 3-4 mm), im Handy kleinere Schrift */
+.legal-page.shop-page{padding-top:7.6rem}
+@media(max-width:899px){.legal-page.shop-page{padding-top:5.6rem}}
+@media(max-width:700px){.shop-page .shop-head h1{font-size:1.3rem}.shop-page .shop-head .lead{font-size:.66rem;line-height:1.4;max-width:17rem}}
