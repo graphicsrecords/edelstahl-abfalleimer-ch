@@ -11,7 +11,7 @@
       ship:function(n){ return n>0 ? 95*Math.ceil(n/4) : 0; }},  /* CHF 95.– pro Palette à 4 Stück */
     fullmoon:{name:'FULLMOON', sub:'Indoor · 60 Liter · Edelstahl 304', img:'assets/shop-fullmoon.webp',
       price:{ohne:167.5, mit:172.5},
-      disc:function(){ return 0; },
+      disc:function(n){ return n>=4 ? 0.10 : 0; },              /* 10 % ab 4 Stück */
       ship:function(n){ return n>0 ? 95*Math.floor(n/15) + Math.min(25*(n%15), 95) : 0; }}
   };
   var ORDER = ['halfmoon:ohne','halfmoon:mit','fullmoon:ohne','fullmoon:mit'];
