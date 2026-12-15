@@ -12,7 +12,7 @@
   });
   document.addEventListener('click',function(e){if(!h.contains(e.target)){closeAll();setMenu(false);}});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();setMenu(false);}});
-  function setMenu(o){h.classList.toggle('menu-open',o);if(burger){burger.setAttribute('aria-expanded',o?'true':'false');burger.setAttribute('aria-label',o?'Menü schliessen':'Menü öffnen');}document.documentElement.classList.toggle('menu-lock',o);}
+  function setMenu(o){h.classList.toggle('menu-open',o);if(burger){burger.setAttribute('aria-expanded',o?'true':'false');var L=(document.documentElement.lang||'de').slice(0,2),ML={en:['Close menu','Open menu'],fr:['Fermer le menu','Ouvrir le menu'],it:['Chiudi il menu','Apri il menu']}[L]||['Menü schliessen','Menü öffnen'];burger.setAttribute('aria-label',o?ML[0]:ML[1]);}document.documentElement.classList.toggle('menu-lock',o);}
   if(burger) burger.addEventListener('click',function(e){e.stopPropagation();setMenu(!h.classList.contains('menu-open'));});
   h.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a){closeAll();setMenu(false);}});
 

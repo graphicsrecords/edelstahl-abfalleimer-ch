@@ -640,6 +640,8 @@ header.top.hz .hz-nav .nav-link::after{display:none}
 .dd-panel a b{font-size:.92rem;font-weight:600;letter-spacing:.02em}
 .dd-panel a span{font-size:.78rem;color:#9fb0d6}
 .dd-panel a:hover,.dd-panel a:focus-visible{background:rgba(242,194,48,.12)}
+.dd-lang .dd-panel{min-width:9rem;left:auto;right:0}
+header.top.hz .dd-lang .dd-panel a{display:flex}
 .hz-cta{border-radius:2px;min-height:2.6rem;padding:0 1.3rem}
 .hz-burger{display:none;box-sizing:border-box;width:2.6rem;height:2.6rem;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:2px;background:rgba(255,255,255,.05);cursor:pointer;position:relative}
 .hz-burger span{position:absolute;left:.7rem;right:.7rem;height:2px;background:#fff;transition:transform .25s,opacity .2s,top .25s}

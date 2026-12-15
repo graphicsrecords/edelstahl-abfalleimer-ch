@@ -36,8 +36,14 @@
     var st=document.createElement('style');
     st.textContent='#ea-cb{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:99;max-width:560px;margin:0 auto;background:#0a1730;color:#dfe6f5;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:1rem 1.2rem;box-shadow:0 12px 40px rgba(0,0,0,.45);font:400 .88rem/1.55 Inter,system-ui,sans-serif}#ea-cb a{color:#fff;text-decoration:underline}#ea-cb div{display:flex;gap:.6rem;margin-top:.8rem}#ea-cb button{flex:1;padding:.6rem 1rem;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-weight:500;cursor:pointer}#ea-cb button.ok{background:#fff;color:#0a1730}';
     document.head.appendChild(st);
-    var b=document.createElement('div'); b.id='ea-cb'; b.setAttribute('role','dialog'); b.setAttribute('aria-label','Cookies und Messung');
-    b.innerHTML='<p style="margin:0">Wir möchten mit Google Ads messen, ob unsere Werbung zu Offertanfragen führt, um sie zu verbessern. Das geschieht nur mit Ihrer Einwilligung. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p><div><button type="button" data-v="no">Ablehnen</button><button type="button" class="ok" data-v="yes">Akzeptieren</button></div>';
+    var L=(document.documentElement.lang||'de').slice(0,2), T={
+      de:['Cookies und Messung','Wir möchten mit Google Ads messen, ob unsere Werbung zu Offertanfragen führt, um sie zu verbessern. Das geschieht nur mit Ihrer Einwilligung. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.','Ablehnen','Akzeptieren'],
+      en:['Cookies and measurement','With your consent, we would like to use Google Ads to measure whether our advertising leads to quote requests, so that we can improve it. Details in the <a href="datenschutz.html">privacy policy</a>.','Decline','Accept'],
+      fr:['Cookies et mesure','Avec votre consentement, nous souhaitons mesurer avec Google Ads si notre publicité génère des demandes d’offre, afin de l’améliorer. Détails dans la <a href="datenschutz.html">déclaration de protection des données</a>.','Refuser','Accepter'],
+      it:['Cookie e misurazione','Con il vostro consenso desideriamo misurare con Google Ads se la nostra pubblicità genera richieste d’offerta, per migliorarla. Dettagli nella <a href="datenschutz.html">dichiarazione sulla protezione dei dati</a>.','Rifiuta','Accetta']
+    }, t=T[L]||T.de;
+    var b=document.createElement('div'); b.id='ea-cb'; b.setAttribute('role','dialog'); b.setAttribute('aria-label',t[0]);
+    b.innerHTML='<p style="margin:0">'+t[1]+'</p><div><button type="button" data-v="no">'+t[2]+'</button><button type="button" class="ok" data-v="yes">'+t[3]+'</button></div>';
     b.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-v'); if(!v) return; set(v); b.remove(); if(v==='yes') load();});
     document.body.appendChild(b);
   }

@@ -13,7 +13,12 @@
     });}
   }catch(e){}
 
-  function say(msg,cls){status.textContent=msg;status.className='of-status '+(cls||'')}
+  var L=(document.documentElement.lang||'de').slice(0,2), T={
+    en:{'Bitte füllen Sie die markierten Felder aus.':'Please fill in the highlighted fields.','Das Formular ist noch nicht aktiv.':'The form is not active yet.','Wird gesendet …':'Sending …','Das Senden hat nicht geklappt. Bitte versuchen Sie es später erneut oder schreiben Sie uns über theshopmaker.ch.':'Sending failed. Please try again later or write to us via theshopmaker.ch.'},
+    fr:{'Bitte füllen Sie die markierten Felder aus.':'Veuillez remplir les champs signalés.','Das Formular ist noch nicht aktiv.':'Le formulaire n’est pas encore actif.','Wird gesendet …':'Envoi en cours …','Das Senden hat nicht geklappt. Bitte versuchen Sie es später erneut oder schreiben Sie uns über theshopmaker.ch.':'L’envoi n’a pas abouti. Veuillez réessayer plus tard ou nous écrire via theshopmaker.ch.'},
+    it:{'Bitte füllen Sie die markierten Felder aus.':'Compilate i campi evidenziati.','Das Formular ist noch nicht aktiv.':'Il modulo non è ancora attivo.','Wird gesendet …':'Invio in corso …','Das Senden hat nicht geklappt. Bitte versuchen Sie es später erneut oder schreiben Sie uns über theshopmaker.ch.':'L’invio non è riuscito. Riprovate più tardi o scriveteci tramite theshopmaker.ch.'}
+  }[L]||{};
+  function say(msg,cls){status.textContent=T[msg]||msg;status.className='of-status '+(cls||'')}
   function mark(el,bad){var f=el.closest('.f'); if(f) f.classList.toggle('bad',bad)}
 
   form.addEventListener('submit',function(ev){

@@ -5,16 +5,40 @@
   var MWST = 0.081;
   /* Modelle und Varianten gemäss Bestellformularen von The Shop Maker */
   var M = {
-    halfmoon:{name:'HALFMOON', sub:'Outdoor · 110 Liter · Edelstahl 304', img:'assets/shop-halfmoon.webp',
+    halfmoon:{name:'HALFMOON', sub:'Outdoor · 110 Liter · Edelstahl 304', img:'/assets/shop-halfmoon.webp',
       price:{ohne:1050, mit:1070},
       disc:function(n){ return n>=4 ? 0.10 : 0; },              /* 10 % ab 4 Stück (volle Euro-Palette) */
       ship:function(n){ return n>0 ? 95*Math.ceil(n/4) : 0; }},  /* CHF 95.– pro Palette à 4 Stück */
-    fullmoon:{name:'FULLMOON', sub:'Indoor · 60 Liter · Edelstahl 304', img:'assets/shop-fullmoon.webp',
+    fullmoon:{name:'FULLMOON', sub:'Indoor · 60 Liter · Edelstahl 304', img:'/assets/shop-fullmoon.webp',
       price:{ohne:167.5, mit:172.5},
       disc:function(n){ return n>=4 ? 0.10 : 0; },              /* 10 % ab 4 Stück */
       ship:function(n){ return n>0 ? 95*Math.floor(n/15) + Math.min(25*(n%15), 95) : 0; }}
   };
   var ORDER = ['halfmoon:ohne','halfmoon:mit','fullmoon:ohne','fullmoon:mit'];
+  /* Sprache der Seite: Anzeige übersetzt, Bestell-E-Mail an The Shop Maker bleibt deutsch */
+  var L = (document.documentElement.lang||'de').slice(0,2);
+  var T = {
+    en:{'Outdoor · 110 Liter · Edelstahl 304':'Outdoor · 110 litres · stainless steel 304','Indoor · 60 Liter · Edelstahl 304':'Indoor · 60 litres · stainless steel 304',
+      ' mit Aschenbecher':' with ashtray',' ohne Aschenbecher':' without ashtray','Mit Aschenbecher':'With ashtray','Ohne Aschenbecher':'Without ashtray',
+      ' pro Stück':' per unit',' im Warenkorb.':' in the cart.','Mengenrabatt 10 %':'Volume discount 10 %','Weniger':'Less','Mehr':'More','Anzahl ':'Quantity ','Entfernen':'Remove',
+      'Zwischensumme':'Subtotal','Lieferung in der ganzen Schweiz':'Delivery throughout Switzerland','Total exkl. MwSt.':'Total excl. VAT','MwSt. 8,1 %':'VAT 8.1 %','Total inkl. MwSt.':'Total incl. VAT',
+      'Ihr Warenkorb ist leer.':'Your cart is empty.','Bitte füllen Sie die markierten Felder aus.':'Please fill in the highlighted fields.','Ihre Bestellung wird gesendet …':'Sending your order …',
+      'Das Senden hat nicht geklappt. Bitte versuchen Sie es später erneut oder rufen Sie uns an: +41 55 462 23 00.':'Sending failed. Please try again later or call us: +41 55 462 23 00.'},
+    fr:{'Outdoor · 110 Liter · Edelstahl 304':'Extérieur · 110 litres · acier inoxydable 304','Indoor · 60 Liter · Edelstahl 304':'Intérieur · 60 litres · acier inoxydable 304',
+      ' mit Aschenbecher':' avec cendrier',' ohne Aschenbecher':' sans cendrier','Mit Aschenbecher':'Avec cendrier','Ohne Aschenbecher':'Sans cendrier',
+      ' pro Stück':' par pièce',' im Warenkorb.':' dans le panier.','Mengenrabatt 10 %':'Remise de quantité 10 %','Weniger':'Moins','Mehr':'Plus','Anzahl ':'Quantité ','Entfernen':'Retirer',
+      'Zwischensumme':'Sous-total','Lieferung in der ganzen Schweiz':'Livraison dans toute la Suisse','Total exkl. MwSt.':'Total hors TVA','MwSt. 8,1 %':'TVA 8,1 %','Total inkl. MwSt.':'Total TVA comprise',
+      'Ihr Warenkorb ist leer.':'Votre panier est vide.','Bitte füllen Sie die markierten Felder aus.':'Veuillez remplir les champs signalés.','Ihre Bestellung wird gesendet …':'Votre commande est en cours d’envoi …',
+      'Das Senden hat nicht geklappt. Bitte versuchen Sie es später erneut oder rufen Sie uns an: +41 55 462 23 00.':'L’envoi n’a pas abouti. Veuillez réessayer plus tard ou nous appeler : +41 55 462 23 00.'},
+    it:{'Outdoor · 110 Liter · Edelstahl 304':'Esterno · 110 litri · acciaio inox 304','Indoor · 60 Liter · Edelstahl 304':'Interno · 60 litri · acciaio inox 304',
+      ' mit Aschenbecher':' con posacenere',' ohne Aschenbecher':' senza posacenere','Mit Aschenbecher':'Con posacenere','Ohne Aschenbecher':'Senza posacenere',
+      ' pro Stück':' al pezzo',' im Warenkorb.':' nel carrello.','Mengenrabatt 10 %':'Sconto quantità 10 %','Weniger':'Meno','Mehr':'Più','Anzahl ':'Quantità ','Entfernen':'Rimuovi',
+      'Zwischensumme':'Subtotale','Lieferung in der ganzen Schweiz':'Consegna in tutta la Svizzera','Total exkl. MwSt.':'Totale IVA esclusa','MwSt. 8,1 %':'IVA 8,1 %','Total inkl. MwSt.':'Totale IVA inclusa',
+      'Ihr Warenkorb ist leer.':'Il carrello è vuoto.','Bitte füllen Sie die markierten Felder aus.':'Compilate i campi evidenziati.','Ihre Bestellung wird gesendet …':'Invio dell’ordine in corso …',
+      'Das Senden hat nicht geklappt. Bitte versuchen Sie es später erneut oder rufen Sie uns an: +41 55 462 23 00.':'L’invio non è riuscito. Riprovate più tardi o chiamateci: +41 55 462 23 00.'}
+  }[L] || {};
+  function tr(x){ return T[x] || x; }
+  var LANG = {en:'Englisch', fr:'Französisch', it:'Italienisch'}[L];
   var KEY = 'tsm-warenkorb-2';
   var cart = {};   /* { 'halfmoon:mit': Anzahl, … } */
 
@@ -27,6 +51,7 @@
     return 'CHF ' + i + '.' + (s[1]==='00' ? '–' : s[1]);
   }
   function label(key){ var k = key.split(':'); return M[k[0]].name + (k[1]==='mit' ? ' mit Aschenbecher' : ' ohne Aschenbecher'); }
+  function labelT(key){ var k = key.split(':'); return M[k[0]].name + tr(k[1]==='mit' ? ' mit Aschenbecher' : ' ohne Aschenbecher'); }
 
   function calc(){
     var lines = [], sub = 0, disc = 0, ship = 0, pcs = 0, n = {halfmoon:0, fullmoon:0};
@@ -55,7 +80,7 @@
     card.querySelector('[data-add]').addEventListener('click', function(){
       var q = Math.max(1, clampQ(inp.value)), key = id+':'+variant();
       cart[key] = Math.min(999, (cart[key]||0) + q); save(); render();
-      msg.textContent = q + ' × ' + label(key) + ' im Warenkorb.';
+      msg.textContent = q + ' × ' + labelT(key) + tr(' im Warenkorb.');
       setTimeout(function(){ msg.textContent=''; }, 3500);
     });
   });
@@ -72,12 +97,12 @@
       var li = document.createElement('li'); li.className = 'cl';
       li.innerHTML =
         '<img src="'+l.m.img+'" alt="">' +
-        '<div><b>'+l.m.name+'</b><small>'+(l.var==='mit'?'Mit Aschenbecher':'Ohne Aschenbecher')+' · '+l.m.sub+'<br>'+chf(l.price)+' pro Stück'+
-        (l.disc ? '<br>Mengenrabatt 10 %' : '')+'</small>' +
-        '<div class="cl-ctl"><span class="qty"><button type="button" aria-label="Weniger">−</button>' +
-        '<input type="number" min="0" max="999" value="'+l.q+'" aria-label="Anzahl '+label(l.key)+'">' +
-        '<button type="button" aria-label="Mehr">+</button></span>' +
-        '<button type="button" class="cl-rm">Entfernen</button></div></div>' +
+        '<div><b>'+l.m.name+'</b><small>'+tr(l.var==='mit'?'Mit Aschenbecher':'Ohne Aschenbecher')+' · '+tr(l.m.sub)+'<br>'+chf(l.price)+tr(' pro Stück')+
+        (l.disc ? '<br>'+tr('Mengenrabatt 10 %') : '')+'</small>' +
+        '<div class="cl-ctl"><span class="qty"><button type="button" aria-label="'+tr('Weniger')+'">−</button>' +
+        '<input type="number" min="0" max="999" value="'+l.q+'" aria-label="'+tr('Anzahl ')+labelT(l.key)+'">' +
+        '<button type="button" aria-label="'+tr('Mehr')+'">+</button></span>' +
+        '<button type="button" class="cl-rm">'+tr('Entfernen')+'</button></div></div>' +
         '<div class="cl-sum">'+chf(l.amount)+'</div>';
       var b = li.querySelectorAll('.qty button'), i = li.querySelector('.qty input');
       function set(q){ q = clampQ(q); if(q===0) delete cart[l.key]; else cart[l.key] = q; save(); render(); }
@@ -93,12 +118,12 @@
     var hn = document.getElementById('hz-cart-n'); if(hn){ hn.textContent = c.pcs > 99 ? '99+' : String(c.pcs); hn.hidden = !c.pcs; }
     if(has){
       tot.innerHTML =
-        '<tr><td>Zwischensumme</td><td>'+chf(c.sub)+'</td></tr>' +
-        (c.disc ? '<tr class="disc"><td>Mengenrabatt 10 %</td><td>− '+chf(c.disc)+'</td></tr>' : '') +
-        '<tr><td>Lieferung in der ganzen Schweiz</td><td>'+chf(c.ship)+'</td></tr>' +
-        '<tr><td>Total exkl. MwSt.</td><td>'+chf(c.net)+'</td></tr>' +
-        '<tr><td>MwSt. 8,1 %</td><td>'+chf(c.vat)+'</td></tr>' +
-        '<tr class="grand"><td>Total inkl. MwSt.</td><td>'+chf(c.total)+'</td></tr>';
+        '<tr><td>'+tr('Zwischensumme')+'</td><td>'+chf(c.sub)+'</td></tr>' +
+        (c.disc ? '<tr class="disc"><td>'+tr('Mengenrabatt 10 %')+'</td><td>− '+chf(c.disc)+'</td></tr>' : '') +
+        '<tr><td>'+tr('Lieferung in der ganzen Schweiz')+'</td><td>'+chf(c.ship)+'</td></tr>' +
+        '<tr><td>'+tr('Total exkl. MwSt.')+'</td><td>'+chf(c.net)+'</td></tr>' +
+        '<tr><td>'+tr('MwSt. 8,1 %')+'</td><td>'+chf(c.vat)+'</td></tr>' +
+        '<tr class="grand"><td>'+tr('Total inkl. MwSt.')+'</td><td>'+chf(c.total)+'</td></tr>';
     }
     return c;
   }
@@ -106,7 +131,7 @@
   /* Bestellung absenden */
   var status = document.getElementById('of-status'), btn = document.getElementById('of-send');
   form.elements.t.value = String(Date.now());
-  function say(m,cls){ status.textContent = m; status.className = 'of-status '+(cls||''); }
+  function say(m,cls){ status.textContent = tr(m); status.className = 'of-status '+(cls||''); }
   function mark(el,bad){ var f = el.closest('.f'); if(f) f.classList.toggle('bad', bad); }
 
   form.addEventListener('submit', function(ev){
@@ -139,6 +164,7 @@
     if(v('referenz')) t.push('Ihre Referenz: '+v('referenz'));
     if(v('bemerkung')) t.push('', 'BEMERKUNG', v('bemerkung'));
     t.push('', 'Zahlung: auf Rechnung, 30 Tage netto. AGB akzeptiert.');
+    if(LANG) t.push('Sprache der Bestellseite: '+LANG);
 
     var fd = new FormData();
     fd.append('website', form.elements.website.value);
