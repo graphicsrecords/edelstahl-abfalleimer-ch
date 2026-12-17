@@ -155,3 +155,17 @@ header.top.hz.solid{
 .legal-page.shop-page{padding-top:7.6rem}
 @media(max-width:899px){.legal-page.shop-page{padding-top:5.6rem}}
 @media(max-width:700px){.shop-page .shop-head h1{font-size:1.3rem}.shop-page .shop-head .lead{font-size:.66rem;line-height:1.4;max-width:17rem}}
+/* Laptops mit wenig Höhe (z. B. 1366×768 mit Taskleiste): Karten ganz im ersten Bildschirm */
+@media(min-width:900px) and (max-height:720px){
+  .shop-page{padding-top:6.6rem}
+  .shop-head{margin-bottom:.8rem}
+  .sp-body{padding:.85rem 1.2rem .9rem;gap:.28rem}
+  .sp-body h2{font-size:1.12rem}
+  .sp-specs{margin:0;font-size:.84rem}
+  .sp-price{font-size:1.3rem;margin:0}
+  .sp-ship{font-size:.8rem;line-height:1.4}
+  .sp-opt{font-size:.85rem}
+  .sp-row{padding-top:.15rem}
+  .sp-row .btn{padding:.6rem 1.1rem}
+  .sp-added{min-height:0}
+}
