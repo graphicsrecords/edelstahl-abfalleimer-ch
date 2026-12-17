@@ -1493,3 +1493,6 @@ html.hz-compact .dd-panel.mega{position:static;width:auto;max-width:none;padding
 html.hz-compact .dd:nth-child(2) .dd-panel.mega{right:auto}
 html.hz-compact header.top.hz .dd-panel.mega a.mc{width:auto;flex-direction:row;align-items:center}
 html.hz-compact header.top.hz .dd-panel.mega a.mc{width:auto;gap:1rem}
+
+/* Auswahlmenüs liegen über der feinen Linie am unteren Rand der Kopfzeile */
+header.top.hz .dd-panel{z-index:5}
