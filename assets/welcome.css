@@ -310,3 +310,9 @@ body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Ari
  .wtop-r .wlang a{gap:.529em}
  .wtop-r .wlang .flag{width:1.544em;height:1.029em}
 }
+/* Abstand (ca. 1 cm) zwischen Titelzeile mit Sprachwahl und den Abfalleimern im Kopfbild */
+@media (min-width:821px){
+ .ban{aspect-ratio:auto;height:calc(45.4545vw + 2.64vw);max-height:calc(86svh + 2.64vw)}
+ .ban picture{top:2.64vw;bottom:0;height:auto}
+ .ban picture img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 3vw);mask-image:linear-gradient(180deg,transparent 0,#000 3vw)}
+}
