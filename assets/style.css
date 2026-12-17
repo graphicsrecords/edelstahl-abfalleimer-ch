@@ -1464,3 +1464,5 @@ header.top.hz:not(.solid)::after{opacity:0}header.top.hz::after{transition:opaci
 .models .mcount,.models .mvis{color:#17306b;text-shadow:none}
 .models .mcount,.models .mvis{background:rgba(255,255,255,.9);padding:.28rem .6rem;border-radius:999px;color:#17306b;text-shadow:none;box-shadow:0 1px 6px rgba(10,20,40,.18)}
 .models .mcount{left:.8rem;bottom:.8rem}.models .mvis{right:.8rem;bottom:.8rem}
+.flag{width:21px;height:14px;flex:none;display:inline-block;border-radius:1px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+header.top.hz .dd-lang .dd-panel a{flex-direction:row;align-items:center;gap:.65rem}
