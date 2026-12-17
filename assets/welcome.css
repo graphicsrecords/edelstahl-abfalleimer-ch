@@ -316,3 +316,7 @@ body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Ari
  .ban picture{top:2.64vw;bottom:0;height:auto}
  .ban picture img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 3vw);mask-image:linear-gradient(180deg,transparent 0,#000 3vw)}
 }
+/* Kopfbild vollständig zeigen, wenn die Fensterhöhe begrenzt (z. B. Laptop mit Taskleiste): Bild nicht beschneiden, links weich auslaufen */
+@media (min-width:821px) and (min-aspect-ratio:1892/1000){
+ .ban picture img{object-fit:contain;object-position:100% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 3vw),linear-gradient(90deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 3vw),linear-gradient(90deg,transparent 0,#000 14%);mask-composite:intersect}
+}
