@@ -1466,3 +1466,30 @@ header.top.hz:not(.solid)::after{opacity:0}header.top.hz::after{transition:opaci
 .models .mcount{left:.8rem;bottom:.8rem}.models .mvis{right:.8rem;bottom:.8rem}
 .flag{width:21px;height:14px;flex:none;display:inline-block;border-radius:1px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 header.top.hz .dd-lang .dd-panel a{flex-direction:row;align-items:center;gap:.65rem}
+
+/* Kompaktes Menü (☰), wenn das ganze Menü nicht in die Breite passt, z. B. beim Zoomen oder bei längeren Übersetzungen */
+html.hz-compact .hz-burger{display:block}
+html.hz-compact .hz-cta{margin-left:auto;padding:0 1rem;font-size:.8rem;min-height:2.6rem}
+html.hz-compact header.top.hz:not(:has(.hz-cta)) .hz-burger{margin-left:auto}
+html.hz-compact .hz-nav{position:fixed;left:0;right:0;top:var(--hz-h,4.6rem);bottom:0;margin:0;display:none;flex-direction:column;align-items:stretch;gap:.6rem;padding:1.2rem 1.2rem 2rem;overflow-y:auto;background:#050d1f}
+html.hz-compact .menu-open .hz-nav{display:flex}
+html.hz-compact.menu-lock{overflow:hidden}
+html.hz-compact .dd-btn,html.hz-compact .hz-nav .nav-link{width:100%;justify-content:space-between;min-height:3.2rem;font-size:1rem}
+html.hz-compact .dd-panel{position:static;max-height:none;opacity:1;visibility:visible;transform:none;display:none;margin-top:.4rem;box-shadow:none}
+html.hz-compact .dd.open .dd-panel{display:block}
+html.hz-compact header.top.hz:not(:has(.hz-cta)) nav a,html.hz-compact header.top.hz:not(:has(.hz-cta)) nav{display:none}
+html.hz-compact .menu-open.hz:not(:has(.hz-cta)) nav{display:flex}
+html.hz-compact .hz-nav{position:absolute;top:100%;left:0;right:0;bottom:auto;max-height:calc(100vh - 5rem);max-height:calc(100dvh - 5rem)}
+html.hz-compact header.top.hz .hz-nav{align-items:stretch;gap:.6rem}
+html.hz-compact header.top.hz .dd{width:100%}
+html.hz-compact header.top.hz .hz-nav .nav-link{display:flex}
+html.hz-compact header.top.hz:not(:has(.hz-cta)) .hz-nav{display:none}
+html.hz-compact header.top.hz.menu-open .hz-nav{display:flex}
+html.hz-compact header.top.hz .dd-panel{display:none}
+html.hz-compact header.top.hz .dd.open .dd-panel{display:block}
+html.hz-compact header.top.hz .hz-nav{display:none}
+html.hz-compact header.top.hz.menu-open .hz-nav{display:flex}
+html.hz-compact .dd-panel.mega{position:static;width:auto;max-width:none;padding:.7rem}
+html.hz-compact .dd:nth-child(2) .dd-panel.mega{right:auto}
+html.hz-compact header.top.hz .dd-panel.mega a.mc{width:auto;flex-direction:row;align-items:center}
+html.hz-compact header.top.hz .dd-panel.mega a.mc{width:auto;gap:1rem}

@@ -16,6 +16,17 @@
   if(burger) burger.addEventListener('click',function(e){e.stopPropagation();setMenu(!h.classList.contains('menu-open'));});
   h.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a){closeAll();setMenu(false);}});
 
+  /* Ganzes Menü nur zeigen, wenn es in die Breite passt (Zoom, längere Übersetzungen); sonst kompaktes Menü (☰) */
+  var root=document.documentElement, nav=h.querySelector('.hz-nav'), mqS=window.matchMedia('(max-width:1100px)');
+  function fit(){
+    if(!nav) return;
+    if(mqS.matches){root.classList.remove('hz-compact');return;}
+    if(root.classList.contains('hz-compact')&&h.classList.contains('menu-open')) return;
+    root.classList.remove('hz-compact');
+    root.classList.toggle('hz-compact',nav.getBoundingClientRect().right>window.innerWidth-16);
+  }
+  fit(); window.addEventListener('resize',fit); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+
   /* Fusszeile: Gruppen am Handy ein- und ausklappbar, am Desktop immer offen */
   var mq=window.matchMedia('(max-width:900px)');
   var cols=[].slice.call(document.querySelectorAll('footer.fz details.fz-col'));

@@ -302,3 +302,11 @@ body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Ari
 @media(min-width:700px){.ub-stmt .ub-copy{bottom:calc(4.9cqw - .5em);left:3.5cqw}.ub-stmt::after{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 64%,transparent 76%);mask-image:linear-gradient(180deg,#000 0,#000 64%,transparent 76%)}}
 .wlang{font-size:.85rem;gap:1.1rem}
 .wlang a{display:inline-flex;align-items:center;gap:.45rem;opacity:.85}
+/* Sprachwahl: feste Grösse und Position im Verhältnis zum Kopfbild, oben in einer Zeile mit dem Titel (bleibt beim Zoomen an ihrem Platz) */
+@media (min-width:821px){
+ .wtop-r{position:absolute;top:min(22px,1.528vw);right:min(48px,3.333vw);font-size:min(16px,1.1111vw);flex-direction:row;align-items:center;gap:2.2em}
+ .wtop .wtop-r h1{font-size:.72em;top:0}
+ .wtop-r .wlang{font-size:.85em;gap:1.294em}
+ .wtop-r .wlang a{gap:.529em}
+ .wtop-r .wlang .flag{width:1.544em;height:1.029em}
+}
