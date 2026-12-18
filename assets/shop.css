@@ -205,3 +205,9 @@ header.top.hz.solid{
 /* Zu wenig Platz links: Bild bleibt im eigenen Feld */
 .sp-img-hover.sp-img-tight{overflow:hidden}
 .sp-img-hover.sp-img-tight .sp-img-alt{left:0;right:0;top:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0;transform:none}
+/* Option Aschenbecher: sanftes Blau */
+.sp-opt{color:#2f5fa8}
+.sp-opt input{appearance:none;-webkit-appearance:none;border:2px solid #6f93cf;border-radius:4px;background:#eef3fb;display:inline-grid;place-content:center;cursor:pointer;margin:0 .15rem 0 0}
+.sp-opt input:checked{background:#2f5fa8;border-color:#2f5fa8}
+.sp-opt input:checked::after{content:'';width:.32rem;height:.6rem;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.sp-opt input:focus-visible{outline:2px solid #2f5fa8;outline-offset:2px}
