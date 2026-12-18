@@ -184,10 +184,10 @@ header.top.hz.solid{
 
 /* HALFMOON: Scharniertüre beim Überfahren mit der Maus (nur über dem Bild) */
 .sp-img-hover{position:relative}
-.sp-img-hover .sp-img-alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;padding:0;box-sizing:border-box;background:var(--steel);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.sp-img-hover .sp-img-alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;padding:0;box-sizing:border-box;background:var(--steel);opacity:0;transition:opacity .35s ease;pointer-events:none;transform:translateX(var(--sx,0px))}
 @media(hover:hover){.sp-img-hover:hover .sp-img-alt{opacity:1}}
 /* Genug Platz links: ganzes Bild in voller Höhe, wächst nach links aus der Karte */
-@media(hover:hover) and (min-width:1290px){
+@media(hover:hover) and (min-width:1200px){
   .sp:has(.sp-img-hover){overflow:visible}
   .sp:has(.sp-img-hover) .sp-img{border-radius:13px 0 0 13px}
   .sp:has(.sp-img-hover:hover){z-index:3;position:relative}
@@ -195,10 +195,13 @@ header.top.hz.solid{
   .sp-img-hover .sp-img-alt{left:auto;right:0;top:-2px;bottom:auto;height:calc(100% + 4px);width:auto;max-width:none;aspect-ratio:var(--ar,480/767);object-fit:cover;border-radius:14px 0 0 14px;box-shadow:none}
 }
 /* FULLMOON: links liegt die HALFMOON-Karte, daher auch auf schmaleren Bildschirmen vollständig */
-@media(hover:hover) and (min-width:900px) and (max-width:1289px){
+@media(hover:hover) and (min-width:900px) and (max-width:1199px){
   .sp[data-id="fullmoon"]{overflow:visible}
   .sp[data-id="fullmoon"] .sp-img{border-radius:13px 0 0 13px}
   .sp[data-id="fullmoon"]:has(.sp-img-hover:hover){z-index:3;position:relative}
   .sp[data-id="fullmoon"] .sp-img-hover{overflow:visible;z-index:2}
   .sp[data-id="fullmoon"] .sp-img-hover .sp-img-alt{left:auto;right:0;top:-2px;bottom:auto;height:calc(100% + 4px);width:auto;max-width:none;aspect-ratio:var(--ar,480/767);object-fit:cover;border-radius:14px 0 0 14px;box-shadow:none}
 }
+/* Zu wenig Platz links: Bild bleibt im eigenen Feld */
+.sp-img-hover.sp-img-tight{overflow:hidden}
+.sp-img-hover.sp-img-tight .sp-img-alt{left:0;right:0;top:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0;transform:none}

@@ -231,3 +231,20 @@
     items[i].classList.remove('is-on'); i = (i+1) % items.length; items[i].classList.add('is-on');
   }, 9000);
 })();
+
+/* Hoverbild: nie über den linken Bildschirmrand hinaus */
+(function(){
+  function fit(box){
+    var img=box.querySelector('.sp-img-alt'); if(!img) return;
+    box.style.setProperty('--sx','0px');
+    var r=img.getBoundingClientRect(), b=box.getBoundingClientRect();
+    if(r.width<=b.width+1){ box.classList.remove('sp-img-tight'); return; }
+    var need=Math.max(0,6-r.left);
+    if(need>22){ box.classList.add('sp-img-tight'); return; }
+    box.classList.remove('sp-img-tight');
+    box.style.setProperty('--sx',need+'px');
+  }
+  function all(){ document.querySelectorAll('.sp-img-hover').forEach(fit); }
+  document.querySelectorAll('.sp-img-hover').forEach(function(b){ b.addEventListener('mouseenter',function(){fit(b);}); });
+  window.addEventListener('resize',all); window.addEventListener('load',all); all();
+})();
