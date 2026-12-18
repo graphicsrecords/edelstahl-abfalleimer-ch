@@ -192,7 +192,7 @@ header.top.hz.solid{
   .sp:has(.sp-img-hover) .sp-img{border-radius:13px 0 0 13px}
   .sp:has(.sp-img-hover:hover){z-index:3;position:relative}
   .sp-img-hover{overflow:visible;z-index:2}
-  .sp-img-hover .sp-img-alt{left:auto;right:0;width:auto;max-width:none;aspect-ratio:var(--ar,480/767);object-fit:cover;border-radius:14px;box-shadow:-6px 6px 24px rgba(0,0,0,.16)}
+  .sp-img-hover .sp-img-alt{left:auto;right:0;top:-2px;bottom:auto;height:calc(100% + 4px);width:auto;max-width:none;aspect-ratio:var(--ar,480/767);object-fit:cover;border-radius:14px 0 0 14px;box-shadow:none}
 }
 /* FULLMOON: links liegt die HALFMOON-Karte, daher auch auf schmaleren Bildschirmen vollständig */
 @media(hover:hover) and (min-width:900px) and (max-width:1289px){
@@ -200,5 +200,5 @@ header.top.hz.solid{
   .sp[data-id="fullmoon"] .sp-img{border-radius:13px 0 0 13px}
   .sp[data-id="fullmoon"]:has(.sp-img-hover:hover){z-index:3;position:relative}
   .sp[data-id="fullmoon"] .sp-img-hover{overflow:visible;z-index:2}
-  .sp[data-id="fullmoon"] .sp-img-hover .sp-img-alt{left:auto;right:0;width:auto;max-width:none;aspect-ratio:var(--ar,480/767);object-fit:cover;border-radius:14px;box-shadow:-6px 6px 24px rgba(0,0,0,.16)}
+  .sp[data-id="fullmoon"] .sp-img-hover .sp-img-alt{left:auto;right:0;top:-2px;bottom:auto;height:calc(100% + 4px);width:auto;max-width:none;aspect-ratio:var(--ar,480/767);object-fit:cover;border-radius:14px 0 0 14px;box-shadow:none}
 }
