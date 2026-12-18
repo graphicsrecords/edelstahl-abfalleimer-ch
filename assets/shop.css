@@ -182,38 +182,13 @@ header.top.hz.solid{
 @media(min-width:701px){.sp-rabatt{padding:.4rem .9rem .4rem .8rem;white-space:nowrap;border-left-width:5px}.sp-rabatt-t{font-size:1.02rem}.sp-rabatt-s{display:none}}
 @media(max-width:700px){.sp-rabatt{margin-top:.6rem;width:100%;text-align:left}}
 
-/* HALFMOON: Scharniertüre beim Überfahren mit der Maus (nur über dem Bild) */
+/* Hoverbild: gleiche Stelle, gleiche Grösse wie das Originalbild */
 .sp-img-hover{position:relative}
-.sp-img-hover .sp-img-alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;padding:0;box-sizing:border-box;background:var(--steel);opacity:0;transition:opacity .35s ease;pointer-events:none;transform:translateX(var(--sx,0px))}
+.sp-img-hover .sp-img-alt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:inherit;box-sizing:border-box;background:#fff;opacity:0;transition:opacity .35s ease;pointer-events:none}
 @media(hover:hover){.sp-img-hover:hover .sp-img-alt{opacity:1}}
-/* Genug Platz links: ganzes Bild in voller Höhe, wächst nach links aus der Karte */
-@media(hover:hover) and (min-width:1200px){
-  .sp:has(.sp-img-hover){overflow:visible}
-  .sp:has(.sp-img-hover) .sp-img{border-radius:13px 0 0 13px}
-  .sp:has(.sp-img-hover:hover){z-index:3;position:relative}
-  .sp-img-hover{overflow:visible;z-index:2}
-  .sp-img-hover .sp-img-alt{left:auto;right:0;top:-2px;bottom:auto;height:calc(100% + 4px);width:auto;max-width:none;aspect-ratio:var(--ar,480/767);object-fit:cover;border-radius:14px 0 0 14px;box-shadow:none}
-}
-/* FULLMOON: links liegt die HALFMOON-Karte, daher auch auf schmaleren Bildschirmen vollständig */
-@media(hover:hover) and (min-width:900px) and (max-width:1199px){
-  .sp[data-id="fullmoon"]{overflow:visible}
-  .sp[data-id="fullmoon"] .sp-img{border-radius:13px 0 0 13px}
-  .sp[data-id="fullmoon"]:has(.sp-img-hover:hover){z-index:3;position:relative}
-  .sp[data-id="fullmoon"] .sp-img-hover{overflow:visible;z-index:2}
-  .sp[data-id="fullmoon"] .sp-img-hover .sp-img-alt{left:auto;right:0;top:-2px;bottom:auto;height:calc(100% + 4px);width:auto;max-width:none;aspect-ratio:var(--ar,480/767);object-fit:cover;border-radius:14px 0 0 14px;box-shadow:none}
-}
-/* Zu wenig Platz links: Bild bleibt im eigenen Feld */
-.sp-img-hover.sp-img-tight{overflow:hidden}
-.sp-img-hover.sp-img-tight .sp-img-alt{left:0;right:0;top:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0;transform:none}
 /* Option Aschenbecher: sanftes Blau */
 .sp-opt{color:#2f5fa8}
 .sp-opt input{appearance:none;-webkit-appearance:none;border:2px solid #6f93cf;border-radius:4px;background:#eef3fb;display:inline-grid;place-content:center;cursor:pointer;margin:0 .15rem 0 0}
 .sp-opt input:checked{background:#2f5fa8;border-color:#2f5fa8}
 .sp-opt input:checked::after{content:'';width:.32rem;height:.6rem;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .sp-opt input:focus-visible{outline:2px solid #2f5fa8;outline-offset:2px}
-/* Mehr Abstand zwischen den Karten, damit das FULLMOON-Hoverbild keinen HALFMOON-Text verdeckt */
-@media(min-width:900px){.sp-grid{column-gap:5.9rem}}
-@media(min-width:900px) and (max-width:949px){.sp-grid{column-gap:10rem}}
-@media(min-width:950px) and (max-width:999px){.sp-grid{column-gap:9rem}}
-@media(min-width:1000px) and (max-width:1100px){.sp-grid{column-gap:7.5rem}}
-@media(min-width:1560px){.sp-grid{column-gap:13rem}}
