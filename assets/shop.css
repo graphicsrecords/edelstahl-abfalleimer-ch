@@ -211,3 +211,9 @@ header.top.hz.solid{
 .sp-opt input:checked{background:#2f5fa8;border-color:#2f5fa8}
 .sp-opt input:checked::after{content:'';width:.32rem;height:.6rem;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .sp-opt input:focus-visible{outline:2px solid #2f5fa8;outline-offset:2px}
+/* Mehr Abstand zwischen den Karten, damit das FULLMOON-Hoverbild keinen HALFMOON-Text verdeckt */
+@media(min-width:900px){.sp-grid{column-gap:5.9rem}}
+@media(min-width:900px) and (max-width:949px){.sp-grid{column-gap:10rem}}
+@media(min-width:950px) and (max-width:999px){.sp-grid{column-gap:9rem}}
+@media(min-width:1000px) and (max-width:1100px){.sp-grid{column-gap:7.5rem}}
+@media(min-width:1560px){.sp-grid{column-gap:13rem}}
