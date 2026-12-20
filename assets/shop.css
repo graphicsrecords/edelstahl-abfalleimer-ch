@@ -216,3 +216,42 @@ header.top.hz.solid{
 .of .f.chk label{padding:.2rem 0;line-height:1.7}
 .co button.btn{width:100%;max-width:100%;box-sizing:border-box;white-space:normal;line-height:1.3;text-align:center;padding:1rem 1.2rem}
 }
+/* Handy kompakt: kleinere Schrift, Abstände und Bilder, damit alles ohne Zoom passt */
+@media(max-width:640px){
+.shop-page{padding-left:1rem;padding-right:1rem}
+.shop-page h1{font-size:1.7rem}
+.shop-page .lead{font-size:.88rem;line-height:1.45;margin:0 0 1rem}
+.sp-grid{gap:1rem;margin-bottom:1.6rem}
+.sp{border-radius:12px}
+.sp-img{height:150px}
+.sp-body{padding:.9rem 1rem 1rem;gap:.4rem}
+.sp-body h2{font-size:1.1rem}
+.sp .sp-sub{font-size:.8rem;line-height:1.4}
+.sp-specs{font-size:.8rem;gap:.25rem .7rem}
+.sp-price{font-size:1.3rem;line-height:1.2}
+.sp-price small{font-size:.74rem}
+.sp-ship{font-size:.76rem;line-height:1.4}
+.sp-opt{font-size:.82rem;min-height:40px}
+.sp-row{gap:.6rem;padding-top:.3rem}
+.qty button{width:2.4rem;height:2.4rem}.qty input{width:2.6rem;height:2.4rem;font-size:16px}
+.sp-row .btn{padding:.6rem 1.1rem;font-size:.88rem}
+.cart,.co{padding:1rem}
+.cart h2,.co h2{font-size:1.1rem;margin-bottom:.7rem}
+.pay{padding:.7rem .8rem;font-size:.8rem;line-height:1.45;margin-bottom:.9rem}
+.of label{font-size:.82rem}
+.of-grid{gap:.8rem;margin-bottom:.8rem}
+.of input[type=text],.of input[type=email],.of input[type=tel],.of select,.of textarea{padding:.6rem .75rem}
+.of textarea{min-height:5rem}
+.of .f.chk label{font-size:.82rem}
+.of-note,.tot-note{font-size:.74rem}
+.co button.btn{font-size:.92rem;padding:.85rem 1rem}
+}
+@media(max-width:640px){
+.sp-rabatt{padding:.6rem .9rem;border-left-width:5px;border-radius:12px;margin-top:.3rem}
+.sp-rabatt-b{font-size:.85rem;padding:.15rem .55rem;margin-right:.5rem}
+.sp-rabatt-t{font-size:.98rem}
+.sp-rabatt-s{font-size:.76rem;margin-top:.2rem}
+html #ea-cb{left:.6rem;right:.6rem;bottom:.6rem;padding:.7rem .9rem;font-size:.78rem;line-height:1.45}
+html #ea-cb div{margin-top:.55rem}
+html #ea-cb button{padding:.5rem .8rem;font-size:.85rem}
+}
