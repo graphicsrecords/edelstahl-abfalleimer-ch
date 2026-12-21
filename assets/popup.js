@@ -8,8 +8,8 @@
     en:{t:'HALFMOON in use',s:'Robust every day, elegant in appearance.',b:'View models & order',c:'Close'}
   }[lang]||{};
   if(!T.t) T={t:'HALFMOON im Einsatz',s:'Robust im Alltag, elegant im Auftritt.',b:'Modelle ansehen & bestellen',c:'Schliessen'};
-  var root=(lang==='de')?'':'../';
-  var base=(lang==='de')?'':'../';
+  var root='';
+  var base='/';
   var test=/[?&]test=1/.test(location.search);
   var KEY='popup_halfmoon_v1';
   try{ if(!test && sessionStorage.getItem(KEY)) return; }catch(e){}
