@@ -1,0 +1,12 @@
+.ein{background:#0b121f;color:#fff;padding:clamp(2.6rem,6vw,4.4rem) clamp(1.1rem,4vw,3rem)}
+.ein-in{max-width:1100px;margin:0 auto}
+.ein-eb{margin:0 0 .7rem;font:400 .72rem/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.24em;text-transform:uppercase;color:#cfd9ee}
+.ein h2{margin:0;font:400 clamp(2.2rem,5vw,3.8rem)/.98 "Bebas Neue","Arial Narrow",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.ein h2 em{font-style:normal;color:#c8102e}
+.ein-lead{margin:.9rem 0 0;max-width:36rem;line-height:1.55;color:#dbe3f3}
+.ein-ph{display:grid;grid-template-columns:1fr 1.55fr;gap:14px;margin-top:1.6rem;align-items:end}
+.ein-ph figure{margin:0;background:#fff;padding:10px;border-radius:3px}
+.ein-ph img{display:block;width:100%;height:auto}
+.ein-cta{margin:1.5rem 0 0}
+.ein-b{display:inline-block;padding:.85rem 1.5rem;background:#c8102e;color:#fff;border-radius:3px;font-weight:600;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.ein-b:hover{background:#e0183b}
