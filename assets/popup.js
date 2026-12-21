@@ -2,12 +2,12 @@
 (function(){
   var lang=(document.documentElement.lang||'de').slice(0,2);
   var T={
-    de:{t:'HALFMOON im Einsatz',s:'Robust im Alltag, elegant im Auftritt.',b:'Jetzt entdecken',c:'Schliessen'},
-    fr:{t:'HALFMOON en situation',s:'Robuste au quotidien, élégante en façade.',b:'Découvrir maintenant',c:'Fermer'},
-    it:{t:'HALFMOON in uso',s:'Robusto ogni giorno, elegante nell\u2019aspetto.',b:'Scopri ora',c:'Chiudi'},
-    en:{t:'HALFMOON in use',s:'Robust every day, elegant in appearance.',b:'Discover now',c:'Close'}
+    de:{t:'HALFMOON im Einsatz',s:'Robust im Alltag, elegant im Auftritt.',b:'Modelle ansehen und bestellen',c:'Schliessen'},
+    fr:{t:'HALFMOON en situation',s:'Robuste au quotidien, élégante en façade.',b:'Voir les modèles et commander',c:'Fermer'},
+    it:{t:'HALFMOON in uso',s:'Robusto ogni giorno, elegante nell\u2019aspetto.',b:'Vedi i modelli e ordina',c:'Chiudi'},
+    en:{t:'HALFMOON in use',s:'Robust every day, elegant in appearance.',b:'View models and order',c:'Close'}
   }[lang]||{};
-  if(!T.t) T={t:'HALFMOON im Einsatz',s:'Robust im Alltag, elegant im Auftritt.',b:'Jetzt entdecken',c:'Schliessen'};
+  if(!T.t) T={t:'HALFMOON im Einsatz',s:'Robust im Alltag, elegant im Auftritt.',b:'Modelle ansehen und bestellen',c:'Schliessen'};
   var root=(lang==='de')?'':'../';
   var base=(lang==='de')?'':'../';
   var test=/[?&]test=1/.test(location.search);
@@ -37,7 +37,7 @@
     o.innerHTML='<div class="hp-c"><button class="hp-x" type="button" aria-label="'+T.c+'">\u00d7</button>'+
     '<div class="hp-f"><div class="hp-s"><img src="'+base+'assets/popup/halfmoon-im-einsatz-2.jpg" alt="" class="a"><img src="'+base+'assets/popup/halfmoon-im-einsatz-1.jpg" alt=""></div></div>'+
     '<div class="hp-d"><i class="a"></i><i></i></div>'+
-    '<div class="hp-t"><p class="hp-h">'+T.t+'</p><p class="hp-p">'+T.s+'</p><a class="hp-b" href="'+root+'halfmoon.html" data-track="popup_halfmoon_entdecken">'+T.b+'</a></div></div>';
+    '<div class="hp-t"><p class="hp-h">'+T.t+'</p><p class="hp-p">'+T.s+'</p><a class="hp-b" href="'+root+'bestellung.html" data-track="popup_halfmoon_bestellen">'+T.b+'</a></div></div>';
     document.body.appendChild(o);
     var imgs=o.querySelectorAll('.hp-s img'),dots=o.querySelectorAll('.hp-d i'),n=0,tm;
     function go(){imgs[n].classList.remove('a');dots[n].classList.remove('a');n=(n+1)%imgs.length;imgs[n].classList.add('a');dots[n].classList.add('a');}
