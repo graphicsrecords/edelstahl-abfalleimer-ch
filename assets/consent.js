@@ -4,8 +4,9 @@
    Google lädt erst nach Klick auf "Akzeptieren". */
 (function(){
   var GA_ID='';            // z. B. 'G-XXXXXXXXXX' (Google Analytics 4)
-  var ADS_ID='AW-18548631026';           // Google Ads
-  var ADS_LABEL='zBkrCJO68LsdEPLL1oxF';        // Conversion-Label (Offertanfrage gesendet)
+  var ADS_ID='AW-17816690458';           // Google Ads (Konto The Shop Maker)
+  var ADS_LABEL='';        // Conversion-Label Offertanfrage (noch einzutragen)
+  var BUY_LABEL='AFHbCPmp99MbEJq-1K9C';        // Conversion-Label Kauf (Bestellung gesendet)
   var KEY='ea_consent_v1';
   var active=!!(GA_ID||ADS_ID);
   var show=function(sel,on){[].forEach.call(document.querySelectorAll(sel),function(e){if(on)e.removeAttribute('hidden');else e.setAttribute('hidden','')})};
@@ -29,6 +30,9 @@
     // Conversion: nur auf der Dankesseite nach dem Absenden des Offertformulars
     if(ADS_ID&&ADS_LABEL&&document.body&&document.body.hasAttribute('data-lead-conversion')&&!window.__conv){
       window.__conv=1; gtag('event','conversion',{send_to:ADS_ID+'/'+ADS_LABEL});
+    }
+    if(ADS_ID&&BUY_LABEL&&document.body&&document.body.hasAttribute('data-purchase-conversion')&&!window.__buy){
+      window.__buy=1; gtag('event','conversion',{send_to:ADS_ID+'/'+BUY_LABEL,value:1.0,currency:'CHF'});
     }
   }
   function banner(){
