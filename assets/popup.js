@@ -51,6 +51,6 @@
     try{sessionStorage.setItem(KEY,'1');}catch(e){}
   }
   function wait(){ if(document.getElementById('ea-cb')){setTimeout(wait,600);} else {setTimeout(show,500);} }
-  function start(){setTimeout(wait,5000);}
+  function start(){setTimeout(wait,15000);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
