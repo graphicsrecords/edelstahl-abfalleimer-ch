@@ -106,17 +106,5 @@ footer.wfoot{padding:clamp(3.2rem,6vw,5.2rem) clamp(1.25rem,4vw,3rem) 1.6rem}
  .wfoot .wf-b2{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:0 1.3rem;border:1px solid rgba(255,255,255,.38);border-radius:3px;background:rgba(255,255,255,.05);font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
  .wfoot .wf-b2:active{background:rgba(255,255,255,.14)}
 }
-/* v16: Handy-Footer ruhiger und dunkler, Glanzlicht fest (kein Mitwandern) */
-@media(max-width:560px){
-.wfoot.steel{background:#0e131e;border-top-color:rgba(255,255,255,.14);transition:--lx 1.4s ease-out,--ly 1.4s ease-out}
-.wfoot.steel::before{background:radial-gradient(70% 34% at var(--lx) var(--ly),rgba(255,255,255,.055),rgba(210,225,255,.018) 48%,transparent 72%),repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,rgba(0,0,0,.04) 1px 2px,rgba(255,255,255,.006) 2px 4px),linear-gradient(180deg,#151b29 0%,#0e131e 40%,#121825 72%,#0a0e17 100%)}
-.wfoot.steel::after{opacity:.3}
-.wfoot.steel .wf-h,.wfoot.steel .wf-col h3{text-shadow:none}
-.wfoot.steel .wf-col a,.wfoot.steel .wf-lead,.wfoot.steel .wf-brand p{color:#aeb8cc;text-shadow:none}
-.wfoot.steel .wf-col a small{color:#7f8aa1}
-.wfoot.steel .wf-col,.wfoot.steel .wf-col:nth-child(3){border-top-color:rgba(255,255,255,.1);box-shadow:none}
-.wfoot.steel .wf-dim span{background:#121826}
-.wfoot.steel .wf-bot{border-top-color:rgba(255,255,255,.1);color:#7f8aa1}
-.wfoot.steel .wf-mark{background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.26),rgba(150,175,225,.1) 58%,rgba(150,175,225,.06));-webkit-background-clip:text;background-clip:text}
-}
-@media(max-width:560px){.wfoot.steel{--lx:34%!important;--ly:18%!important}.wfoot.steel .wf-mark{--x:50%!important;--y:50%!important}}
+/* v17: Handy-Footer wie das Original, aber Glanzlicht fest (kein Mitwandern mit Finger, Scrollen oder Neigen) */
+@media(max-width:560px){.wfoot.steel{--lx:34%!important;--ly:18%!important;transition:none}.wfoot.steel .wf-mark{--x:50%!important;--y:50%!important}}
