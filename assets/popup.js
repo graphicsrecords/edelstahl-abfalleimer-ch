@@ -50,6 +50,7 @@
     document.addEventListener('keydown',k);
     try{sessionStorage.setItem(KEY,'1');}catch(e){}
   }
-  function start(){setTimeout(show,5000);}
+  function wait(){ if(document.getElementById('ea-cb')){setTimeout(wait,600);} else {setTimeout(show,500);} }
+  function start(){setTimeout(wait,5000);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
