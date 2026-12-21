@@ -18,12 +18,22 @@
 
   /* Ganzes Menü nur zeigen, wenn es in die Breite passt (Zoom, längere Übersetzungen); sonst kompaktes Menü (☰) */
   var root=document.documentElement, nav=h.querySelector('.hz-nav'), mqS=window.matchMedia('(max-width:1100px)');
+  /* Sprachwahl: im kompakten Modus als Symbol in der Kopfzeile (neben ☰), sonst im Menü */
+  var lang=h.querySelector('.dd-lang');
+  if(lang&&burger){var st=document.createElement('style');st.textContent='header.top.hz .hz-lang-top{position:relative;flex:none;width:auto!important}header.top.hz .hz-lang-top .dd-btn{width:auto!important;min-height:2.6rem!important;height:2.6rem;padding:0 .5rem;gap:.3rem;justify-content:center!important;font-size:0!important;border-radius:2px}header.top.hz .hz-lang-top .dd-btn .flag{margin:0}html header.top.hz .hz-lang-top .dd-panel{position:absolute!important;top:calc(100% + .45rem);right:0;left:auto;min-width:10.5rem;margin:0}html.hz-compact header.top.hz .hz-lang-top.open .dd-panel{display:block!important}';document.head.appendChild(st);}
+  function placeLang(top){
+    if(!lang||!burger) return;
+    if(top){if(lang.parentNode!==burger.parentNode){burger.parentNode.insertBefore(lang,burger);lang.classList.add('hz-lang-top');}}
+    else if(lang.parentNode!==nav){nav.appendChild(lang);lang.classList.remove('hz-lang-top');}
+  }
   function fit(){
     if(!nav) return;
-    if(mqS.matches){root.classList.remove('hz-compact');return;}
+    if(mqS.matches){root.classList.remove('hz-compact');placeLang(true);return;}
     if(root.classList.contains('hz-compact')&&h.classList.contains('menu-open')) return;
+    placeLang(false);
     root.classList.remove('hz-compact');
     root.classList.toggle('hz-compact',nav.getBoundingClientRect().right>window.innerWidth-16);
+    placeLang(root.classList.contains('hz-compact'));
   }
   fit(); window.addEventListener('resize',fit); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 
