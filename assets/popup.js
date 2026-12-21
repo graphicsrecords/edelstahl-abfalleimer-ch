@@ -2,12 +2,12 @@
 (function(){
   var lang=(document.documentElement.lang||'de').slice(0,2);
   var T={
-    de:{t:'HALFMOON im Einsatz',s:'Robust im Alltag, elegant im Auftritt.',b:'Modelle ansehen und bestellen',c:'Schliessen'},
-    fr:{t:'HALFMOON en situation',s:'Robuste au quotidien, élégante en façade.',b:'Voir les modèles et commander',c:'Fermer'},
-    it:{t:'HALFMOON in uso',s:'Robusto ogni giorno, elegante nell\u2019aspetto.',b:'Vedi i modelli e ordina',c:'Chiudi'},
-    en:{t:'HALFMOON in use',s:'Robust every day, elegant in appearance.',b:'View models and order',c:'Close'}
+    de:{t:'HALFMOON im Einsatz',s:'Robust im Alltag, elegant im Auftritt.',b:'Modelle ansehen & bestellen',c:'Schliessen'},
+    fr:{t:'HALFMOON en situation',s:'Robuste au quotidien, élégante en façade.',b:'Voir les modèles & commander',c:'Fermer'},
+    it:{t:'HALFMOON in uso',s:'Robusto ogni giorno, elegante nell\u2019aspetto.',b:'Vedi i modelli & ordina',c:'Chiudi'},
+    en:{t:'HALFMOON in use',s:'Robust every day, elegant in appearance.',b:'View models & order',c:'Close'}
   }[lang]||{};
-  if(!T.t) T={t:'HALFMOON im Einsatz',s:'Robust im Alltag, elegant im Auftritt.',b:'Modelle ansehen und bestellen',c:'Schliessen'};
+  if(!T.t) T={t:'HALFMOON im Einsatz',s:'Robust im Alltag, elegant im Auftritt.',b:'Modelle ansehen & bestellen',c:'Schliessen'};
   var root=(lang==='de')?'':'../';
   var base=(lang==='de')?'':'../';
   var test=/[?&]test=1/.test(location.search);
