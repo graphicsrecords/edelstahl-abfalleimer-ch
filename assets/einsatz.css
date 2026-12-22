@@ -10,3 +10,5 @@
 .ein-cta{margin:1.5rem 0 0}
 .ein-b{display:inline-block;padding:.85rem 1.5rem;background:#c8102e;color:#fff;border-radius:3px;font-weight:600;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.45)}
 .ein-b:hover{background:#e0183b}
+@media(min-width:700px) and (max-width:1099px){.ein-ph{grid-template-columns:auto auto;justify-content:start;gap:16px}.ein-ph img{height:420px;width:auto}}
+@media(min-width:1100px){.ein-in{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:56px;grid-template-rows:auto auto auto 1fr;align-content:center}.ein-eb,.ein h2,.ein-lead,.ein-cta{grid-column:1}.ein-ph{grid-column:2;grid-row:1/5;margin-top:0;gap:16px;grid-template-columns:auto auto}.ein-ph img{height:500px;width:auto}.ein-cta{align-self:start}}
