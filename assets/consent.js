@@ -5,7 +5,7 @@
 (function(){
   var GA_ID='G-32HP0W311L';            // z. B. 'G-XXXXXXXXXX' (Google Analytics 4)
   var ADS_ID='AW-17816690458';           // Google Ads (Konto The Shop Maker)
-  var ADS_LABEL='';        // Conversion-Label Offertanfrage (noch einzutragen)
+  var ADS_LABEL='CPdbCLui39IdEJq-1K9C';        // Conversion-Label Offertanfrage (Offerte)
   var BUY_LABEL='AFHbCPmp99MbEJq-1K9C';        // Conversion-Label Kauf (Bestellung gesendet)
   var KEY='ea_consent_v1';
   var active=!!(GA_ID||ADS_ID);
