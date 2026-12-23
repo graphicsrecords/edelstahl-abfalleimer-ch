@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="/assets/style.css?v=2026122001">
 <link rel="stylesheet" href="/assets/footer.css?v=17">
 <link rel="stylesheet" href="/assets/form.css">
+<link rel="stylesheet" href="/assets/offerte-law.css?v=1">
 </head>
 <body>
 <a class="skip" href="#inhalt">Aller au contenu</a>
@@ -56,16 +57,37 @@
 <button type="button" class="hz-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="hz-nav"><span></span><span></span><span></span></button>
 </div>
 </header>
-<main id="inhalt"><div class="wrap legal-page of-page">
-<h1>Demander une offre</h1>
-<p class="lead">Dites-nous à quoi les poubelles sont destinées. Nous vous adressons une offre pour HALFMOON (extérieur, 110 litres) ou FULLMOON (intérieur, 60 litres).</p>
+<main id="inhalt"><div class="of-law">
+<div class="wrap of-wrap">
+<header class="of-head">
+  <p class="of-eyebrow">Demande sans engagement</p>
+  <h1>Demander une offre</h1>
+  <span class="of-rule" aria-hidden="true"></span>
+  <p class="of-lead">Dites-nous à quoi les poubelles sont destinées. Nous vous adressons une offre pour HALFMOON (extérieur, 110 litres) ou FULLMOON (intérieur, 60 litres).</p>
+</header>
+
+<div class="of-layout">
+<aside class="of-side" aria-label="Vos avantages">
+  <ol>
+    <li><b>Directement du fabricant</b><span>Votre demande est transmise à The Shop Maker, Altendorf SZ.</span></li><li><b>Livraison en 2 à 4 jours</b><span>Dans toute la Suisse.</span></li><li><b>Remise de 10&nbsp;% dès 4 pièces</b><span>Pour les communes, écoles, hôpitaux et l’hôtellerie.</span></li><li><b>Acier inoxydable 304</b><span>Inoxydable et robuste, à l’intérieur comme à l’extérieur.</span></li>
+  </ol>
+</aside>
+
 <form id="offerte-form" class="of" method="post" action="https://offerte-formular.graphicsrecords.workers.dev/" novalidate="">
-<p class="hp" aria-hidden="true"><label>Site web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
-<input type="hidden" name="t" value="">
-<div class="of-grid">
-<div class="f"><label for="f-name">Nom *</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required=""></div>
-<div class="f"><label for="f-org">Organisation *</label><input id="f-org" name="organisation" type="text" autocomplete="organization" maxlength="160" required=""></div>
-<div class="f"><label for="f-typ">Type d’organisation</label>
+  <p class="hp" aria-hidden="true"><label>Site web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+  <input type="hidden" name="t" value="">
+
+  <p class="of-sec"><i>I</i>Vos coordonnées</p>
+  <div class="of-grid">
+    <div class="f"><label for="f-name">Nom *</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required=""></div>
+    <div class="f"><label for="f-org">Organisation *</label><input id="f-org" name="organisation" type="text" autocomplete="organization" maxlength="160" required=""></div>
+    <div class="f"><label for="f-mail">E-mail *</label><input id="f-mail" name="email" type="email" autocomplete="email" maxlength="160" required=""></div>
+    <div class="f"><label for="f-tel">Téléphone</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" maxlength="40"></div>
+  </div>
+
+  <p class="of-sec"><i>II</i>Votre projet</p>
+  <div class="of-grid">
+    <div class="f"><label for="f-typ">Type d’organisation</label>
 <select id="f-typ" name="typ">
 <option value="">Veuillez choisir</option>
 <option value="Gemeinde / Stadt">Commune / ville</option>
@@ -77,26 +99,29 @@
 <option value="Unternehmen">Entreprise</option>
 <option value="Andere">Autre</option>
 </select></div>
-<div class="f"><label for="f-ort">NPA / localité de livraison</label><input id="f-ort" name="ort" type="text" autocomplete="postal-code" maxlength="80"></div>
-<div class="f"><label for="f-mail">E-mail *</label><input id="f-mail" name="email" type="email" autocomplete="email" maxlength="160" required=""></div>
-<div class="f"><label for="f-tel">Téléphone</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" maxlength="40"></div>
-<div class="f"><label for="f-modell">Modèle</label>
+    <div class="f"><label for="f-ort">NPA / localité de livraison</label><input id="f-ort" name="ort" type="text" autocomplete="postal-code" maxlength="80"></div>
+    <div class="f"><label for="f-modell">Modèle</label>
 <select id="f-modell" name="modell">
 <option value="Beratung gewünscht">Conseil souhaité</option>
 <option value="HALFMOON (Outdoor, 110 Liter)">HALFMOON (extérieur, 110 litres)</option>
 <option value="FULLMOON (Indoor, 60 Liter)">FULLMOON (intérieur, 60 litres)</option>
 <option value="Beide Modelle">Les deux modèles</option>
 </select></div>
-<div class="f"><label for="f-menge">Quantité</label><input id="f-menge" name="menge" type="text" inputmode="numeric" maxlength="20" placeholder="p. ex. 10"></div>
-</div>
-<div class="f"><label for="f-msg">Message</label><textarea id="f-msg" name="nachricht" rows="5" maxlength="2000" placeholder="Lieu d’utilisation, date de livraison souhaitée, questions …"></textarea></div>
-<div class="f chk"><input id="f-dsg" name="datenschutz" type="checkbox" value="ja" required="">
+    <div class="f"><label for="f-menge">Quantité</label><input id="f-menge" name="menge" type="text" inputmode="numeric" maxlength="20" placeholder="p. ex. 10"></div>
+  </div>
+
+  <p class="of-sec"><i>III</i>Votre message</p>
+  <div class="f"><label for="f-msg">Message</label><textarea id="f-msg" name="nachricht" rows="5" maxlength="2000" placeholder="Lieu d’utilisation, date de livraison souhaitée, questions …"></textarea></div>
+
+  <div class="f chk"><input id="f-dsg" name="datenschutz" type="checkbox" value="ja" required="">
 <label for="f-dsg">J’ai lu la <a href="datenschutz.html" target="_blank" rel="noopener">déclaration de protection des données</a> et j’accepte que mes données soient utilisées pour traiter ma demande. *</label></div>
-<p class="of-status" id="of-status" role="status" aria-live="polite"></p>
-<button class="btn" type="submit" id="of-send">Demander une offre</button>
-<p class="of-note">Les champs marqués d’un * sont obligatoires. Votre demande est transmise directement à The Shop Maker, Altendorf SZ.</p>
+
+  <p class="of-status" id="of-status" role="status" aria-live="polite"></p>
+  <button class="btn" type="submit" id="of-send">Demander une offre</button>
+  <p class="of-note">Les champs marqués d’un * sont obligatoires. Votre demande est transmise directement à The Shop Maker, Altendorf SZ.</p>
 </form>
-</div></main>
+</div>
+</div></div></main>
 <footer class="wfoot" id="wfoot">
 <div class="wf-bg" aria-hidden="true"></div>
 <div class="wf-in">

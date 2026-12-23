@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="assets/style.css?v=2026122001">
 <link rel="stylesheet" href="assets/footer.css?v=17">
 <link rel="stylesheet" href="assets/form.css">
+<link rel="stylesheet" href="assets/offerte-law.css?v=1">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -59,18 +60,36 @@
   </div>
 </header>
 
-<main id="inhalt"><div class="wrap legal-page of-page">
-<h1>Offerte anfragen</h1>
-<p class="lead">Sagen Sie uns, wofür Sie die Abfalleimer brauchen. Wir melden uns mit einer Offerte für HALFMOON (Outdoor, 110 Liter) oder FULLMOON (Indoor, 60 Liter).</p>
+<main id="inhalt"><div class="of-law">
+<div class="wrap of-wrap">
+<header class="of-head">
+  <p class="of-eyebrow">Unverbindliche Anfrage</p>
+  <h1>Offerte anfragen</h1>
+  <span class="of-rule" aria-hidden="true"></span>
+  <p class="of-lead">Sagen Sie uns, wofür Sie die Abfalleimer brauchen. Wir melden uns mit einer Offerte für HALFMOON (Outdoor, 110 Liter) oder FULLMOON (Indoor, 60 Liter).</p>
+</header>
+
+<div class="of-layout">
+<aside class="of-side" aria-label="Ihre Vorteile">
+  <ol>
+    <li><b>Direkt vom Hersteller</b><span>Ihre Anfrage geht an The Shop Maker, Altendorf SZ.</span></li><li><b>Lieferung in 2 bis 4 Tagen</b><span>In die ganze Schweiz.</span></li><li><b>10&nbsp;% Rabatt ab 4 Stück</b><span>Für Gemeinden, Schulen, Spitäler und Hotellerie.</span></li><li><b>Edelstahl 304</b><span>Rostfrei und robust, innen wie aussen.</span></li>
+  </ol>
+</aside>
 
 <form id="offerte-form" class="of" method="post" action="https://offerte-formular.graphicsrecords.workers.dev/" novalidate>
   <p class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
   <input type="hidden" name="t" value="">
 
+  <p class="of-sec"><i>I</i>Ihre Kontaktangaben</p>
   <div class="of-grid">
     <div class="f"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
     <div class="f"><label for="f-org">Organisation *</label><input id="f-org" name="organisation" type="text" autocomplete="organization" maxlength="160" required></div>
+    <div class="f"><label for="f-mail">E-Mail *</label><input id="f-mail" name="email" type="email" autocomplete="email" maxlength="160" required></div>
+    <div class="f"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" maxlength="40"></div>
+  </div>
 
+  <p class="of-sec"><i>II</i>Ihr Vorhaben</p>
+  <div class="of-grid">
     <div class="f"><label for="f-typ">Art der Organisation</label>
       <select id="f-typ" name="typ">
         <option value="">Bitte wählen</option>
@@ -84,10 +103,6 @@
         <option>Andere</option>
       </select></div>
     <div class="f"><label for="f-ort">PLZ / Ort der Lieferung</label><input id="f-ort" name="ort" type="text" autocomplete="postal-code" maxlength="80"></div>
-
-    <div class="f"><label for="f-mail">E-Mail *</label><input id="f-mail" name="email" type="email" autocomplete="email" maxlength="160" required></div>
-    <div class="f"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" maxlength="40"></div>
-
     <div class="f"><label for="f-modell">Modell</label>
       <select id="f-modell" name="modell">
         <option value="Beratung gewünscht">Beratung gewünscht</option>
@@ -98,6 +113,7 @@
     <div class="f"><label for="f-menge">Anzahl</label><input id="f-menge" name="menge" type="text" inputmode="numeric" maxlength="20" placeholder="z. B. 10"></div>
   </div>
 
+  <p class="of-sec"><i>III</i>Ihre Nachricht</p>
   <div class="f"><label for="f-msg">Nachricht</label><textarea id="f-msg" name="nachricht" rows="5" maxlength="2000" placeholder="Einsatzort, gewünschter Liefertermin, Fragen …"></textarea></div>
 
   <div class="f chk"><input id="f-dsg" name="datenschutz" type="checkbox" value="ja" required>
@@ -107,7 +123,8 @@
   <button class="btn" type="submit" id="of-send">Offerte anfragen</button>
   <p class="of-note">Felder mit * sind Pflichtfelder. Ihre Anfrage geht direkt an The Shop Maker, Altendorf SZ.</p>
 </form>
-</div></main>
+</div>
+</div></div></main>
 
 <footer class="wfoot" id="wfoot">
   <div class="wf-bg" aria-hidden="true"></div>

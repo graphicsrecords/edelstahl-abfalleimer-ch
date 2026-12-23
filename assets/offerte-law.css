@@ -1,0 +1,54 @@
+/* Offerte: Kanzlei-Stil (Elfenbein, Marine, Gold, Serif) */
+.of-law,.of-law *{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.of-law{--ivory:#f6f2e8;--paper:#fffdf8;--gold:#b08d3c;--gold-l:#d9c58a;--navy:#0b1f44;--ink:#0b1730;--mut:#5d6679;
+  background:var(--ivory);padding:9rem 0 5.5rem;color:var(--ink)}
+.of-law .of-wrap{max-width:1120px}
+.of-head{max-width:46rem;margin:0 0 3rem}
+.of-eyebrow{margin:0 0 1rem;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+.of-law h1{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(2.6rem,5.4vw,4.1rem);line-height:1.02;letter-spacing:-.005em;margin:0;color:var(--navy)}
+.of-rule{display:block;width:5.5rem;height:0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding-top:3px;margin:1.6rem 0 1.5rem}
+.of-lead{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.2rem,2.1vw,1.45rem);line-height:1.5;color:#34405a;margin:0}
+
+.of-layout{display:grid;grid-template-columns:17.5rem 1fr;gap:3.2rem;align-items:start}
+.of-side{position:sticky;top:7rem;padding-top:.4rem}
+.of-side ol{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--gold)}
+.of-side li{counter-increment:s;position:relative;padding:1.25rem 0 1.25rem 2.6rem;border-bottom:1px solid var(--gold-l)}
+.of-side li::before{content:counter(s,upper-roman);position:absolute;left:0;top:1.2rem;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.15rem;color:var(--gold);width:2rem}
+.of-side b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.28rem;line-height:1.2;color:var(--navy);margin-bottom:.25rem}
+.of-side span{display:block;font-size:.88rem;line-height:1.5;color:var(--mut)}
+
+.of-law .of{background:var(--paper);border:1px solid var(--gold-l);padding:2.6rem 2.8rem 2.2rem;position:relative}
+.of-law .of::before{content:"";position:absolute;inset:7px;border:1px solid rgba(176,141,60,.35);pointer-events:none}
+.of-law .of>*{position:relative}
+.of-sec{display:flex;align-items:baseline;gap:.9rem;margin:0 0 1.3rem;padding-bottom:.7rem;border-bottom:1px solid var(--gold-l);font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.4rem;color:var(--navy)}
+.of-sec i{font-style:normal;color:var(--gold);font-size:1.05rem;min-width:1.6rem}
+.of-law .of-grid{gap:1.5rem 2rem;margin-bottom:2.4rem}
+.of-law .of label{font-weight:600;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#3a4660}
+.of-law .of input[type=text],.of-law .of input[type=email],.of-law .of input[type=tel],.of-law .of select,.of-law .of textarea{
+  background:transparent;border:0;border-bottom:1px solid #9aa3b5;border-radius:0;padding:.55rem 0 .6rem;font-size:1.02rem;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.of-law .of textarea{border:1px solid #c9cfda;padding:.8rem .9rem;min-height:8rem;background:#fff}
+.of-law .of select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 9px) 55%,calc(100% - 4px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:1.6rem}
+.of-law .of input:focus,.of-law .of select:focus,.of-law .of textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 1px 0 var(--gold)}
+.of-law .of textarea:focus{box-shadow:0 0 0 1px var(--gold)}
+.of-law .of ::placeholder{color:#97a0b2;font-style:italic}
+.of-law .of .f.bad input,.of-law .of .f.bad select,.of-law .of .f.bad textarea{border-color:#b3261e}
+.of-law .of .f.chk{margin:1.6rem 0 .6rem}
+.of-law .of .f.chk input{accent-color:var(--navy)}
+.of-law .of .f.chk label{font-size:.86rem;letter-spacing:0;text-transform:none;font-weight:400;color:#3f4960;line-height:1.55}
+.of-law .of button.btn{border-radius:0;background:var(--navy);color:#fff;border:1px solid var(--navy);padding:1.05rem 2.4rem;font-weight:600;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 4px rgba(217,197,138,.7);transition:background .2s,color .2s}
+.of-law .of button.btn:hover{background:#13306a;transform:none}
+.of-law .of button.btn::after{content:"";}
+.of-law .of-note{font-size:.8rem;color:var(--mut);margin-top:1.1rem}
+
+@media(max-width:959px){
+  .of-law{padding:7.4rem 0 3.5rem}
+  .of-layout{grid-template-columns:1fr;gap:2.2rem}
+  .of-side{position:static;order:2}
+  .of-head{margin-bottom:2rem}
+}
+@media(max-width:640px){
+  .of-law .of{padding:1.8rem 1.25rem 1.6rem}
+  .of-law .of::before{inset:5px}
+  .of-law .of-grid{gap:1.3rem;margin-bottom:1.8rem}
+  .of-law .of button.btn{width:100%;justify-content:center}
+}
