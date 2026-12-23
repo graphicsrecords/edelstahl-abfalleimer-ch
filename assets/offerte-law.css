@@ -76,7 +76,7 @@
 
 /* Glanzeffekt wie bei den Modellen im Menü */
 .oo-img{position:relative;overflow:hidden;isolation:isolate}
-.oo-img::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-60%;width:45%;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 0%,rgba(226,190,90,.5) 50%,transparent 100%);transform:skewX(-18deg) translateX(-120%)}
+.oo-img::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-60%;width:45%;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 0%,rgba(150,170,200,.6) 50%,transparent 100%);transform:skewX(-18deg) translateX(-120%)}
 .oo-card.shine .oo-img::after{animation:oo-shine 1.4s .15s ease-out 1}
 .oo-card:hover .oo-img::after,.oo-card:focus-within .oo-img::after{animation:oo-shine 1.1s ease-out}
 .oo-card{transition:border-color .3s}
