@@ -45,3 +45,4 @@
 .ue-logo::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,74,.35);pointer-events:none}
 .ue-logo img{display:block;width:100%;height:auto;position:relative}
 .ue h2{text-wrap:balance}
+.kt-hero .kt-sub{text-wrap:balance}
