@@ -1,0 +1,47 @@
+/* Über uns: Kanzlei-Stil */
+.ue,.ue *{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.ue{--ivory:#f6f2e8;--paper:#fffdf8;--gold:#b08d3c;--gold-l:#d9c58a;--navy:#0b1f44;--ink:#0b1730;--mut:#5d6679;background:var(--ivory);color:var(--ink)}
+.ue .ue-wrap{max-width:1120px}
+.ue-sec{padding:4.6rem 0}
+.ue-sec+.ue-sec{padding-top:0}
+.ue-eb{margin:0 0 .9rem;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+.ue h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.1;margin:0;color:var(--navy)}
+.ue-rule{display:block;width:5.5rem;height:0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding-top:3px;margin:1.3rem 0 1.5rem}
+.ue-center{text-align:center}.ue-center .ue-rule{margin-left:auto;margin-right:auto}
+
+.ue-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:3.4rem;align-items:start}
+.ue-lead{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.25rem,2.2vw,1.55rem);line-height:1.5;color:#34405a;margin:0 0 1.2rem}
+.ue-intro p.ue-p{margin:0 0 1rem;line-height:1.75;font-size:1.02rem;color:#273450}
+.ue-card{position:relative;background:linear-gradient(165deg,#0a1b3d 0%,#0e2350 100%);border:1px solid #c9a24a;padding:2.2rem 2.3rem;color:#f1ece0}
+.ue-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,162,74,.35);pointer-events:none}
+.ue-card dl{margin:0;position:relative}
+.ue-card div{padding:.95rem 0;border-bottom:1px solid rgba(201,162,74,.4)}
+.ue-card div:first-child{padding-top:0}.ue-card div:last-child{border-bottom:0;padding-bottom:0}
+.ue-card dt{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#c9a24a;margin:0 0 .3rem}
+.ue-card dd{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.35rem;line-height:1.25;color:#f6f2e8}
+
+.ue-three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--gold);margin-top:2.4rem}
+.ue-three>div{padding:1.6rem 1.8rem 1.4rem;border-bottom:1px solid var(--gold-l);border-right:1px solid var(--gold-l);position:relative}
+.ue-three>div:last-child{border-right:0}
+.ue-num{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.05rem;color:var(--gold);margin-bottom:.5rem}
+.ue-three h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.6rem;line-height:1.15;margin:0 0 .5rem;color:var(--navy)}
+.ue-three p{margin:0;font-size:.95rem;line-height:1.6;color:var(--mut)}
+
+.ue-six{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.4rem}
+.ue-six>div{position:relative;background:var(--paper);border:1px solid var(--gold-l);padding:1.5rem 1.6rem}
+.ue-six>div::before{content:"";position:absolute;inset:5px;border:1px solid rgba(176,141,60,.3);pointer-events:none}
+.ue-six h3{position:relative;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.45rem;margin:0 0 .3rem;color:var(--navy)}
+.ue-six p{position:relative;margin:0;font-size:.92rem;line-height:1.55;color:var(--mut)}
+
+.ue-cta{margin-top:2.6rem;text-align:center}
+.ue .ue-btn{display:inline-flex;align-items:center;background:var(--navy);color:#fff;text-decoration:none;padding:1.05rem 2.4rem;font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;line-height:1;box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 4px rgba(217,197,138,.7);transition:background .2s}
+.ue .ue-btn:hover{background:#13306a}
+
+@media(max-width:959px){.ue-sec{padding:3rem 0}.ue-intro{grid-template-columns:1fr;gap:2rem}.ue-three{grid-template-columns:1fr}.ue-three>div{border-right:0}.ue-six{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ue-six{grid-template-columns:1fr}.ue-card{padding:1.8rem 1.4rem}}
+
+.ue-side{display:flex;flex-direction:column;gap:1.4rem}
+.ue-logo{position:relative;margin:0;background:#07080d;border:1px solid #c9a24a;padding:14px}
+.ue-logo::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,74,.35);pointer-events:none}
+.ue-logo img{display:block;width:100%;height:auto;position:relative}
+.ue h2{text-wrap:balance}

@@ -150,3 +150,4 @@ html.hz-compact header.top.hz .dd-panel.mega a.mc{width:auto;gap:1rem}
 /* Handy: Logo in der Kopfzeile etwas grösser */
 @media(max-width:700px){header.top.hz .hz-brand img{width:min(33vw,122px);height:auto}}
 @media(max-width:340px){header.top.hz .hz-brand img{width:84px}}
+.hz-nav .nav-link,.dd-btn{white-space:nowrap}
