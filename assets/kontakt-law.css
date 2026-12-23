@@ -1,0 +1,32 @@
+/* Kontakt: Kanzlei-Stil */
+.kt-law,.kt-law *{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.kt-law{--ivory:#f6f2e8;--paper:#fffdf8;--gold:#b08d3c;--gold-l:#d9c58a;--navy:#0b1f44;--ink:#0b1730;--mut:#5d6679;background:var(--ivory);padding:9rem 0 5.5rem;color:var(--ink)}
+.kt-law .kt-wrap{max-width:1120px}
+.kt-head{max-width:46rem;margin:0 0 3rem}
+.kt-eyebrow{margin:0 0 1rem;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+.kt-law h1{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(2.6rem,5.4vw,4.1rem);line-height:1.02;margin:0;color:var(--navy)}
+.kt-rule{display:block;width:5.5rem;height:0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding-top:3px;margin:1.6rem 0 0}
+.kt-law .kt-grid>*{min-width:0}
+.kt-law .kt-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:3rem;align-items:stretch}
+.kt-law .kt-card{position:relative;background:var(--paper);border:1px solid var(--gold-l);border-radius:0;padding:2.4rem 2.4rem 2rem;color:var(--ink)}
+.kt-law .kt-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(176,141,60,.35);pointer-events:none}
+.kt-law .kt-card>*{position:relative}
+.kt-blk{padding:1.15rem 0;border-bottom:1px solid var(--gold-l)}
+.kt-blk:first-child{padding-top:0}
+.kt-blk:last-of-type{border-bottom:0}
+.kt-lbl{display:block;margin:0 0 .45rem;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.kt-law .kt-card p.kt-name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.6rem;line-height:1.2;color:var(--navy);margin:0 0 .5rem}
+.kt-law .kt-card p{margin:0;line-height:1.6;font-size:1rem}
+.kt-law .kt-card a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:1px}
+.kt-law .kt-card a:hover{color:#13306a;border-bottom-color:var(--navy)}
+.kt-law .kt-card p.kt-big{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.5rem}
+.kt-law .kt-card a.kt-cta{display:inline-flex;align-items:center;margin-top:1.6rem;line-height:1;border-bottom:0!important;background:var(--navy);color:#fff;padding:1.05rem 2rem;font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 4px rgba(217,197,138,.7)}
+.kt-law .kt-card a.kt-cta:hover{background:#13306a}
+.kt-law .kt-map{aspect-ratio:auto;min-height:26rem;height:100%;overflow:hidden;border:1px solid var(--gold-l);border-radius:0;background:#efe9d9;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;color:var(--mut)}
+.kt-law .kt-map::before{content:"";position:absolute;inset:7px;border:1px solid rgba(176,141,60,.35);pointer-events:none}
+.kt-law .kt-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.kt-law .kt-map p{margin:0 0 1.2rem;font-size:.92rem;line-height:1.6}
+.kt-law .kt-btn{cursor:pointer;font:inherit;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:0;padding:.95rem 1.9rem;font-size:.76rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;box-shadow:inset 0 0 0 3px var(--navy),inset 0 0 0 4px rgba(217,197,138,.7)}
+.kt-law .kt-btn:hover{background:#13306a}
+@media(max-width:959px){.kt-law{padding:7.4rem 0 3.5rem}.kt-law .kt-grid{grid-template-columns:1fr;gap:2rem}.kt-head{margin-bottom:2rem}.kt-law .kt-map{min-height:20rem}}
+@media(max-width:640px){.kt-law .kt-card{padding:1.8rem 1.25rem 1.6rem}.kt-law .kt-card::before{inset:5px}}
