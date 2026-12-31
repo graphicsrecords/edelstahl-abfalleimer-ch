@@ -92,6 +92,9 @@
       tot = document.getElementById('cart-tot'), badge = document.getElementById('cart-count'),
       form = document.getElementById('bestell-form');
 
+  /* Anzahl auf der Modellkarte zurück auf 1, wenn das Modell nicht mehr im Warenkorb ist */
+  function resetCards(){ [].forEach.call(document.querySelectorAll('.sp[data-id]'), function(card){ var id = card.getAttribute('data-id'); if(!cart[id+':ohne'] && !cart[id+':mit']){ var i = card.querySelector('.qty input'); if(i) i.value = 1; } }); }
+
   function render(){
     var c = calc();
     /* Seiten nur mit Modellkarten (Über uns): Link zur Bestellung zeigen, sobald etwas im Warenkorb ist */
@@ -109,7 +112,7 @@
         '<button type="button" class="cl-rm">'+tr('Entfernen')+'</button></div></div>' +
         '<div class="cl-sum">'+chf(l.amount)+'</div>';
       var b = li.querySelectorAll('.qty button'), i = li.querySelector('.qty input');
-      function set(q){ q = clampQ(q); if(q===0) delete cart[l.key]; else cart[l.key] = q; save(); render(); }
+      function set(q){ q = clampQ(q); if(q===0) delete cart[l.key]; else cart[l.key] = q; save(); render(); if(q===0) resetCards(); }
       b[0].addEventListener('click', function(){ set(l.q-1); });
       b[1].addEventListener('click', function(){ set(l.q+1); });
       i.addEventListener('change', function(){ set(i.value); });
@@ -132,7 +135,7 @@
     return c;
   }
 
-  if(!form){ load(); render(); window.addEventListener('pageshow', function(){ cart = {}; load(); render(); }); return; }
+  if(!form){ load(); render(); window.addEventListener('pageshow', function(){ cart = {}; load(); render(); resetCards(); }); return; }
 
   /* Bestellung absenden */
   var status = document.getElementById('of-status'), btn = document.getElementById('of-send');
