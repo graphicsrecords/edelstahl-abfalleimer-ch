@@ -72,7 +72,9 @@
     var id = card.getAttribute('data-id'), m = M[id], inp = card.querySelector('.qty input'),
         ash = card.querySelector('.sp-opt input'), amt = card.querySelector('.sp-amt'), msg = card.querySelector('.sp-added');
     function variant(){ return ash && ash.checked ? 'mit' : 'ohne'; }
-    function showPrice(){ if(amt) amt.textContent = chf(m.price[variant()]); }
+    var ink = card.querySelector('.sp-inkl');
+    function showPrice(){ var pr = m.price[variant()]; if(amt) amt.textContent = chf(pr);
+      if(ink) ink.textContent = ink.textContent.replace(/CHF\s[\d'’.,–]*\d/, chf(pr*(1+MWST))); }
     if(ash) ash.addEventListener('change', showPrice);
     showPrice();
     card.querySelector('[data-dec]').addEventListener('click', function(){ inp.value = Math.max(1, clampQ(inp.value)-1); });
@@ -92,6 +94,8 @@
 
   function render(){
     var c = calc();
+    /* Seiten nur mit Modellkarten (Über uns): Link zur Bestellung zeigen, sobald etwas im Warenkorb ist */
+    if(!box){ [].forEach.call(document.querySelectorAll('.sp-go'), function(g){ g.hidden = !c.pcs; var n = g.querySelector('.sp-go-n'); if(n) n.textContent = c.pcs; }); return c; }
     box.innerHTML = '';
     c.lines.forEach(function(l){
       var li = document.createElement('li'); li.className = 'cl';
@@ -127,6 +131,8 @@
     }
     return c;
   }
+
+  if(!form){ load(); render(); window.addEventListener('pageshow', function(){ cart = {}; load(); render(); }); return; }
 
   /* Bestellung absenden */
   var status = document.getElementById('of-status'), btn = document.getElementById('of-send');
